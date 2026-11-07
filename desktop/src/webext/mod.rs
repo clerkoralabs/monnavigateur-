@@ -14,8 +14,8 @@ use std::sync::Mutex;
 
 use serde::{Deserialize, Serialize};
 use tauri::{Manager, State, WebviewWindow};
-use zephium_app::Handle;
-use zephium_core::ids::ProfileId;
+use clerkoranav_app::Handle;
+use clerkoranav_core::ids::ProfileId;
 
 use crate::{authorize, shutdown_started, CallerPolicy};
 
@@ -193,7 +193,7 @@ fn remove_previous_repository(data_dir: &Path) {
         return;
     }
     let spawned = std::thread::Builder::new()
-        .name("zephium-legacy-extension-cleanup".into())
+        .name("clerkoranav-legacy-extension-cleanup".into())
         .spawn(move || {
             unseal(&path);
             if let Err(error) = std::fs::remove_dir_all(&path) {
@@ -487,7 +487,7 @@ pub(crate) async fn web_extension_retry(
         &shell,
         &extensions,
         ProfileId::parse(&profile_id).ok_or("Invalid profile.")?,
-        zephium_core::ids::ExtensionInstallId::parse(&install_id).ok_or("Invalid installation.")?,
+        clerkoranav_core::ids::ExtensionInstallId::parse(&install_id).ok_or("Invalid installation.")?,
     )
     .await;
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
@@ -504,7 +504,7 @@ pub(crate) async fn web_extension_retry(
 pub(crate) async fn web_extension_answer_access(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-    request: zephium_ipc::WebExtensionAccessRequestView,
+    request: clerkoranav_ipc::WebExtensionAccessRequestView,
     allowed: bool,
 ) -> Result<(), String> {
     if !authorize(&caller, CallerPolicy::Main, "web_extension_answer_access") {

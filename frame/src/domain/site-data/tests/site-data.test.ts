@@ -91,7 +91,7 @@ test("a page's site is its origin and host", () => {
 });
 
 test("an address that is not a web page has no site data to clear", async () => {
-  for (const url of ["about:blank", "file:///tmp/a.html", "zephium://settings", "nonsense", ""]) {
+  for (const url of ["about:blank", "file:///tmp/a.html", "clerkoranav://settings", "nonsense", ""]) {
     expect(pageSite(url)).toBeNull();
     expect(await clearDataForPage(profile, url)).toBe("failed");
   }

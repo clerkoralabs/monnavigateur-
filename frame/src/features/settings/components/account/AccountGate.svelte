@@ -55,10 +55,10 @@
   <div class="stage">
     <img
       class="mark"
-      src="/zephium-icon@2x.png"
+      src="/clerkoranav-icon@2x.png"
       width="64"
       height="64"
-      alt="Zephium"
+      alt="Clerkoranav"
       draggable="false"
     />
     {@render children()}

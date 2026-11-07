@@ -263,7 +263,7 @@ function bake({ name, paper, follow, veil, glass }) {
     }
 
   // Through a file: ffmpeg cuts a frame this large short when it is piped.
-  const scratch = mkdtempSync(join(tmpdir(), "zephium-sky-"));
+  const scratch = mkdtempSync(join(tmpdir(), "clerkoranav-sky-"));
   const raw = join(scratch, `${name}.rgb`);
   writeFileSync(raw, baked);
   execFileSync(

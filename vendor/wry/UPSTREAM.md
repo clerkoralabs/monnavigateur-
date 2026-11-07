@@ -63,7 +63,7 @@ Its security-relevant deltas currently enforce these invariants:
   Only a request past both bounds (and, on other platforms, past the in-flight
   bound) completes synchronously with an empty 503 response and never acquires
   a native deferral. Teardown seals and drains accounting, and late permit drops
-  cannot underflow or reopen it. Zephium's page-evaluation integration accepts
+  cannot underflow or reopen it. Clerkoranav's page-evaluation integration accepts
   primitive-only contracts: fixed-size discard and favicon results and one
   explicitly bounded HTML string. Page objects and attacker-controlled object
   serialization are not accepted as host protocol messages.
@@ -139,7 +139,7 @@ Its security-relevant deltas currently enforce these invariants:
   Before the embedder sees `Committed`, WebView2 hides both controller and
   child HWND, WebKitGTK revokes mapping, paint, and input, and WKWebView hides
   the native view. A guarded WebKitGTK child also remains unmapped throughout
-  construction; Zephium's stage performs its first map at validated offscreen
+  construction; Clerkoranav's stage performs its first map at validated offscreen
   geometry and is the only code allowed to reveal it after exact attribution.
   The embedder's synchronous callback can revoke its own per-view permit before
   those native calls pump re-entrant layout. Wry also exposes a bounded
@@ -260,7 +260,7 @@ in-flight navigation record; macOS always reports `Kept`.
 WebView initialization and navigation without changing browser-extension
 options. The separate extension startup gate retains its original admission
 role and runs first when present. Either failure follows owned controller cleanup.
-Zephium applies reputation settings through this hook for extension-disabled
+Clerkoranav applies reputation settings through this hook for extension-disabled
 ordinary, private and agent controllers as well as admitted extension contexts.
 Portable callback tests execute OFF-preserving configuration and gate refusal;
 Windows builder tests cover the actual enablement field. The Windows-only native

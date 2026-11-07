@@ -57,7 +57,7 @@
       if (work && tool !== null) {
         tools.close();
         if (settledInWork)
-          window.dispatchEvent(new CustomEvent("zephium:work-tool", { detail: tool }));
+          window.dispatchEvent(new CustomEvent("clerkoranav:work-tool", { detail: tool }));
       }
       settledInWork = work;
     });
@@ -95,7 +95,7 @@
   // takes its room, or drawn back in as it gives it up.
   let leaving = $state<DOMRect | null>(null);
   const beside = () =>
-    document.querySelector<HTMLElement>("[data-zephium-new-tab], .internal-stage");
+    document.querySelector<HTMLElement>("[data-clerkoranav-new-tab], .internal-stage");
   const pushTiming = () => ({
     duration: duration("page"),
     easing:
@@ -297,8 +297,8 @@
       if (atEdge) peek();
       else if (peeking && !pointerIn) release();
     };
-    window.addEventListener("zephium:sidebar-edge", edge);
-    return () => window.removeEventListener("zephium:sidebar-edge", edge);
+    window.addEventListener("clerkoranav:sidebar-edge", edge);
+    return () => window.removeEventListener("clerkoranav:sidebar-edge", edge);
   });
   $effect(() => {
     if (away) return;

@@ -1,0 +1,10 @@
+[package]
+name = "clerkoranav-agent-model-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+build = false
+
+[dependencies]
+clerkoranav-agentic.workspace = true

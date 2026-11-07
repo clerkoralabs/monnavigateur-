@@ -10,7 +10,7 @@ import * as notices from "$session/notice.svelte";
 import { searchSettings } from "../lib/settings-model";
 import AboutPage from "../components/sections/AboutPage.svelte";
 
-const REPORT = vi.hoisted(() => "Zephium diagnostics\nApp: Zephium 1.0.1\nLog: 2 lines");
+const REPORT = vi.hoisted(() => "Clerkoranav diagnostics\nApp: Clerkoranav 1.0.1\nLog: 2 lines");
 
 const native = vi.hoisted(() => ({
   status: { state: "upToDate" } as UpdateStatus,
@@ -59,7 +59,7 @@ afterEach(() => {
 test("updates are checked, downloaded and relaunched from About", async () => {
   native.status = { state: "upToDate" };
   const screen = await render(AboutPage);
-  await expect.element(screen.getByText("Zephium is up to date")).toBeVisible();
+  await expect.element(screen.getByText("Clerkoranav is up to date")).toBeVisible();
   await expect.element(screen.getByText("Version 1.0.1")).toBeVisible();
 
   await screen.getByRole("button", { name: "Check now" }).click();
@@ -75,7 +75,7 @@ test("updates are checked, downloaded and relaunched from About", async () => {
   expect(preferences.set).toHaveBeenCalledWith("updates.auto-check", "false");
 
   await screen.getByRole("button", { name: "Release Notes" }).click();
-  expect(native.openUrl).toHaveBeenCalledWith("https://zephium.app/changelog#v1-0-1", true);
+  expect(native.openUrl).toHaveBeenCalledWith("https://clerkoranav.app/changelog#v1-0-1", true);
 });
 
 test("a failed check says so and can be tried again", async () => {
@@ -109,7 +109,7 @@ test("a system behind on security updates is explained where the rail sends peop
     session_set_aside: false,
     user_content_degraded_scope_count: 0,
     security_advisories: [
-      { kind: "review_overdue", update_target: "zephium" },
+      { kind: "review_overdue", update_target: "clerkoranav" },
       { kind: "update_recommended", update_target: "operating_system" },
     ],
   });
@@ -133,7 +133,7 @@ test("manual installation opens the exact release instead of retrying an impossi
   native.status = { state: "manualInstall", version: "1.0.2" };
   const screen = await render(AboutPage);
   await screen.getByRole("button", { name: "Download and install manually" }).click();
-  expect(native.openUrl).toHaveBeenCalledWith("https://zephium.app/changelog#v1-0-2", true);
+  expect(native.openUrl).toHaveBeenCalledWith("https://clerkoranav.app/changelog#v1-0-2", true);
   expect(screen.getByRole("button", { name: "Relaunch to update" }).query()).toBeNull();
 });
 
@@ -149,14 +149,14 @@ test("a postponed update remains ready with its failure explained", async () => 
   await expect.element(screen.getByRole("button", { name: "Relaunch to update" })).toBeEnabled();
 });
 
-test("the links open Zephium's own pages in a tab", async () => {
+test("the links open Clerkoranav's own pages in a tab", async () => {
   native.status = { state: "upToDate" };
   const screen = await render(AboutPage);
-  const links = screen.getByRole("navigation", { name: "Zephium on the web" });
+  const links = screen.getByRole("navigation", { name: "Clerkoranav on the web" });
   for (const [name, url] of [
-    ["Website", "https://zephium.app"],
-    [IS_MAC ? "Docs" : "Help", "https://zephium.app/docs"],
-    ["GitHub", "https://github.com/zephium-browser/Zephium"],
+    ["Website", "https://clerkoranav.app"],
+    [IS_MAC ? "Docs" : "Help", "https://clerkoranav.app/docs"],
+    ["GitHub", "https://github.com/clerkoranav/Clerkoranav"],
     ["Discord", "https://discord.gg/tyveTUyEp7"],
     ["YouTube", "https://www.youtube.com/@crynta"],
   ] as const) {

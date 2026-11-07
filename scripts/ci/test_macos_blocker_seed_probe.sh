@@ -4,7 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 probe="${root}/scripts/ci/probe_macos_blocker_seed.swift"
 workflow="${root}/.github/workflows/ci.yml"
-engine_policy="${root}/crates/zephium-engine/src/host/content_rules.rs"
+engine_policy="${root}/crates/clerkoranav-engine/src/host/content_rules.rs"
 
 test -f "${probe}"
 test ! -L "${probe}"
@@ -17,8 +17,8 @@ for invariant in \
   '(before.st_mode & S_IFMT) == S_IFREG' \
   'before.st_nlink == 1' \
   'blocker artifact changed while it was being admitted' \
-  'private let identifierPrefix = "app.zephium.rules.v1."' \
-  'private let artifactDigestDomain = Data("zephium-webkit-content-rules".utf8)' \
+  'private let identifierPrefix = "app.clerkoranav.rules.v1."' \
+  'private let artifactDigestDomain = Data("clerkoranav-webkit-content-rules".utf8)' \
   'private let artifactFormatVersion: UInt32 = 4' \
   '"93f6d4c6233b2e72fcf71cb554ed625fdaf25ac48e464f28c7b69a76f36b6ed5"' \
   'guard digest == expectedReleaseArtifactDigest else' \

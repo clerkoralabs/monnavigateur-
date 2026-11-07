@@ -25,8 +25,8 @@ export default tseslint.config(
   architecture,
   {
     files: ["src/features/**/*.{ts,svelte}"],
-    plugins: { "zephium-modules": moduleRoles },
-    rules: { "zephium-modules/structure": "error" },
+    plugins: { "clerkoranav-modules": moduleRoles },
+    rules: { "clerkoranav-modules/structure": "error" },
   },
   primitiveArchitecture,
   ipcArchitecture,

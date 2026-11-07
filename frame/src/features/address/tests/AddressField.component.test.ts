@@ -64,7 +64,7 @@ async function field(props: { compact?: boolean } = {}) {
     split_group: null,
   });
   const screen = await render(AddressFieldHost, props);
-  const input = screen.container.querySelector<HTMLInputElement>("[data-zephium-address]")!;
+  const input = screen.container.querySelector<HTMLInputElement>("[data-clerkoranav-address]")!;
   return { screen, input };
 }
 

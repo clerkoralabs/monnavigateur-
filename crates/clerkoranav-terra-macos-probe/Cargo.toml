@@ -1,0 +1,59 @@
+[package]
+name = "clerkoranav-terra-macos-probe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+build = "build.rs"
+
+[features]
+default = []
+decision-eval = ["live-probe", "dep:clerkoranav-agent-model-catalog", "dep:clerkoranav-decision", "clerkoranav-decision/evals"]
+durable-runtime = ["live-probe", "clerkoranav-agentic/probe-harness", "clerkoranav-work-composition/durable-runtime", "clerkoranav-work-composition/retained-lifetime-diagnostic", "dep:clerkoranav-agent-model-catalog", "dep:clerkoranav-private-fs"]
+live-probe = [
+    "dep:clerkoranav-app",
+    "clerkoranav-agent-controller/probe-harness",
+    "clerkoranav-agent-provider-transport/probe-harness",
+    "clerkoranav-engine/native-agentic-semantic-probe",
+    "clerkoranav-engine/agentic-browser-qa",
+    "clerkoranav-work-composition/public-qualification",
+    "clerkoranav-work-composition/navigation-qualification",
+]
+
+[[bin]]
+name = "macos-terra-agentic-probe"
+path = "src/main.rs"
+required-features = ["live-probe"]
+
+[[bin]]
+name = "windows-work-probe"
+path = "src/windows_main.rs"
+required-features = ["durable-runtime"]
+
+[dependencies]
+image = { version = "=0.25.10", default-features = false, features = ["png"] }
+clerkoranav-agent-model-catalog = { workspace = true, optional = true }
+serde_json.workspace = true
+sha2 = "=0.10.9"
+clerkoranav-ipc.workspace = true
+clerkoranav-agent-controller.workspace = true
+clerkoranav-agent-provider-transport.workspace = true
+clerkoranav-agentic.workspace = true
+clerkoranav-decision = { workspace = true, optional = true }
+clerkoranav-engine.workspace = true
+clerkoranav-agent-runtime.workspace = true
+clerkoranav-store.workspace = true
+clerkoranav-core.workspace = true
+clerkoranav-app = { workspace = true, optional = true }
+clerkoranav-work-composition.workspace = true
+clerkoranav-blocker.workspace = true
+clerkoranav-blocker-service.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt", "time", "process", "io-util"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+clerkoranav-blocker = { workspace = true, features = ["webkit"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+clerkoranav-blocker = { workspace = true, features = ["runtime"] }
+clerkoranav-private-fs = { workspace = true, optional = true, features = ["windows-work-test-fixtures"] }

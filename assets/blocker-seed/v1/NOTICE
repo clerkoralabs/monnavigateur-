@@ -1,7 +1,7 @@
-Zephium bundled blocker seed v1
+Clerkoranav bundled blocker seed v1
 
 This directory contains unmodified EasyList and EasyPrivacy subscription text.
-Zephium changes only the storage representation by applying deterministic gzip
+Clerkoranav changes only the storage representation by applying deterministic gzip
 compression; the decompressed source bytes are unchanged.
 
 Attribution: The EasyList authors (https://easylist.to/)
@@ -21,6 +21,6 @@ Version: 202610281345
 Commit: ad903d7529f40e9fb4aff4d4c6070a812c6b0f73
 Raw SHA-256: 54bfdef988fe9af20df6916456d88b268700da7b2a5cee462687f9536de5ae38
 
-The upstream authors do not endorse Zephium. Release engineering must regenerate
+The upstream authors do not endorse Clerkoranav. Release engineering must regenerate
 and verify this record with `cargo xtask update-blocker-seed` whenever either
 subscription changes.

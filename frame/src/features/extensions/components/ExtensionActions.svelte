@@ -53,7 +53,7 @@
   class="actions"
   role="group"
   aria-label={m.webext_page_title()}
-  data-zephium-extension-actions
+  data-clerkoranav-extension-actions
 >
   {#each actions as action (action.runtime.install_id)}
     <button

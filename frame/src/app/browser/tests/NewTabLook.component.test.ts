@@ -129,7 +129,7 @@ const result = (title: string, kind: SearchResult["kind"] = "tab"): SearchResult
 test("the field hangs from the top, and the name and the day stand in the sky", async () => {
   const screen = await setup({ "ui.newtab-clock-format": "12h", "focus.goal": "240" });
   await skied(screen);
-  await expect.element(screen.getByRole("img", { name: "Zephium" })).toBeVisible();
+  await expect.element(screen.getByRole("img", { name: "Clerkoranav" })).toBeVisible();
   expect(screen.container.querySelector(".time")!.textContent).toBe("2:32 PM");
   await expect.element(screen.getByText("Monday, September 28")).toBeVisible();
   await expect.element(screen.getByRole("combobox")).toHaveFocus();
@@ -205,7 +205,7 @@ test("a narrow pane keeps the field inside the page", async () => {
 test("the new tab in each theme, both modes", async () => {
   const screen = await setup({ "ui.newtab-clock-format": "12h" });
   await skied(screen);
-  for (const id of ["zephium", "paper", "nord", "dracula", "catppuccin"]) {
+  for (const id of ["clerkoranav", "paper", "nord", "dracula", "catppuccin"]) {
     themed(id);
     for (const theme of ["dark", "light"]) {
       document.documentElement.dataset.theme = theme;
@@ -216,5 +216,5 @@ test("the new tab in each theme, both modes", async () => {
         .screenshot({ path: `../../../../../target/look/themes/${id}-${theme}-newtab-page.png` });
     }
   }
-  themed("zephium");
+  themed("clerkoranav");
 });

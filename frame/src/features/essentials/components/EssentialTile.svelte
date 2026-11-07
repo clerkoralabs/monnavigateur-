@@ -58,9 +58,9 @@
 -->
 <li
   data-motion-key={`tab:${tab.id}`}
-  data-zephium-tab-id={tab.id}
-  data-zephium-tab-url={tab.url ?? ""}
-  data-zephium-projection-revision={tab.projection_revision}
+  data-clerkoranav-tab-id={tab.id}
+  data-clerkoranav-tab-url={tab.url ?? ""}
+  data-clerkoranav-projection-revision={tab.projection_revision}
   data-audio-host
   class={["essential", className]}
   data-open={open}
@@ -89,7 +89,7 @@
       fallback={Globe02Icon}
       notched={!!tab.audio}
     />
-    <span data-zephium-tab-label class="sr-only">{tab.title}</span>
+    <span data-clerkoranav-tab-label class="sr-only">{tab.title}</span>
   </button>
   {#if tab.audio}
     <AudioControl

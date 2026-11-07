@@ -51,7 +51,7 @@ mod navigation_probe;
 compile_error!("profile enrollment and authenticated execution are separate application builds");
 
 #[cfg(feature = "macos-work")]
-pub use zephium_work_composition::{
+pub use clerkoranav_work_composition::{
     MacosWorkComposition, PublicReadWorkAccount, PublicReadWorkInvocation, PublicReadWorkObjective,
     PublicReadWorkSettings, TrustedWorkRequest,
 };
@@ -159,29 +159,29 @@ use serde::{Deserialize, Serialize};
 use tauri::{LogicalPosition, Manager, State, WebviewWindow};
 use tauri_specta::{collect_commands, collect_events, Event};
 
-use zephium_app::{
+use clerkoranav_app::{
     ChromePresentation, ChromePresentationCallback, ChromePresentationDispatch, Command, EmitFn,
     Handle, PagePermissionPromptDecision, SharedChrome, ShellTerminalFailureCallback,
     ShutdownOutcome, TabAction,
 };
-use zephium_blocker_service::ManagedBlocker;
-use zephium_core::extensions::{
+use clerkoranav_blocker_service::ManagedBlocker;
+use clerkoranav_core::extensions::{
     ExtensionActionRevision, ExtensionPopupAnchor, ExtensionRuntimeGeneration,
     ExtensionRuntimeInstance,
 };
-use zephium_core::geometry::{Rect, Size};
-use zephium_core::ids::ScriptId;
-use zephium_core::ids::{ExtensionInstallId, ItemId, ProfileId};
-use zephium_core::injection::MatchSet;
-use zephium_core::ports::blocker::{BlockerCompiler as _, BlockerShutdownOutcome};
-use zephium_core::ports::engine::{
+use clerkoranav_core::geometry::{Rect, Size};
+use clerkoranav_core::ids::ScriptId;
+use clerkoranav_core::ids::{ExtensionInstallId, ItemId, ProfileId};
+use clerkoranav_core::injection::MatchSet;
+use clerkoranav_core::ports::blocker::{BlockerCompiler as _, BlockerShutdownOutcome};
+use clerkoranav_core::ports::engine::{
     Engine as _, ScriptOwner, UserContent, UserContentGeneration, UserStyle,
 };
-use zephium_core::ports::store::{Store as _, StoreShutdownOutcome};
-use zephium_core::split::Axis;
-use zephium_engine::{InitialUserContent, MainThreadDispatch, WebviewEngine};
-use zephium_ipc::Projection;
-use zephium_store::SqliteStore;
+use clerkoranav_core::ports::store::{Store as _, StoreShutdownOutcome};
+use clerkoranav_core::split::Axis;
+use clerkoranav_engine::{InitialUserContent, MainThreadDispatch, WebviewEngine};
+use clerkoranav_ipc::Projection;
+use clerkoranav_store::SqliteStore;
 
 macro_rules! diagnostic {
     ($($argument:tt)*) => {{
@@ -235,23 +235,23 @@ const APPEARANCE_SYSTEM: u8 = 0;
 const APPEARANCE_LIGHT: u8 = 1;
 const APPEARANCE_DARK: u8 = 2;
 
-const EVENT_ITEMS: &str = "zephium:items";
-const EVENT_TAB: &str = "zephium:tab";
-const EVENT_FAVICONS: &str = "zephium:favicons";
-const EVENT_EXTENSION_ACTIONS: &str = "zephium:extension-actions";
-const EVENT_EXTENSION_ACTION_FAILED: &str = "zephium:extension-action-failed";
-const EVENT_WEB_EXTENSION_ACCESS: &str = "zephium:web-extension-access";
-const EVENT_WEB_EXTENSION_DROPPED: &str = "zephium:web-extension-dropped";
-const EVENT_EXTENSION_ACTION_SHORTCUT: &str = "zephium:extension-action-shortcut";
-const EVENT_PAGE_PERMISSION_PROMPT: &str = "zephium:page-permission-prompt";
-const EVENT_PRESENTATION_TAB: &str = "zephium:presentation-tab";
-const EVENT_UI: &str = "zephium:ui-command";
-const EVENT_SEARCH: &str = "zephium:search";
-const EVENT_LAYOUT: &str = "zephium:layout";
-const EVENT_RUNTIME_STATUS: &str = "zephium:runtime-status";
-const EVENT_BLOCKER_STATUS: &str = "zephium:blocker-status";
-const EVENT_FOCUS: &str = "zephium:focus";
-const EVENT_OPERATION_PROCESSED: &str = "zephium:operation-processed";
+const EVENT_ITEMS: &str = "clerkoranav:items";
+const EVENT_TAB: &str = "clerkoranav:tab";
+const EVENT_FAVICONS: &str = "clerkoranav:favicons";
+const EVENT_EXTENSION_ACTIONS: &str = "clerkoranav:extension-actions";
+const EVENT_EXTENSION_ACTION_FAILED: &str = "clerkoranav:extension-action-failed";
+const EVENT_WEB_EXTENSION_ACCESS: &str = "clerkoranav:web-extension-access";
+const EVENT_WEB_EXTENSION_DROPPED: &str = "clerkoranav:web-extension-dropped";
+const EVENT_EXTENSION_ACTION_SHORTCUT: &str = "clerkoranav:extension-action-shortcut";
+const EVENT_PAGE_PERMISSION_PROMPT: &str = "clerkoranav:page-permission-prompt";
+const EVENT_PRESENTATION_TAB: &str = "clerkoranav:presentation-tab";
+const EVENT_UI: &str = "clerkoranav:ui-command";
+const EVENT_SEARCH: &str = "clerkoranav:search";
+const EVENT_LAYOUT: &str = "clerkoranav:layout";
+const EVENT_RUNTIME_STATUS: &str = "clerkoranav:runtime-status";
+const EVENT_BLOCKER_STATUS: &str = "clerkoranav:blocker-status";
+const EVENT_FOCUS: &str = "clerkoranav:focus";
+const EVENT_OPERATION_PROCESSED: &str = "clerkoranav:operation-processed";
 // Accepted operations are never evicted before privileged chrome explicitly
 // acknowledges the actor's disposition. Refuse new admission at the bound
 // rather than lose the public record of how accepted work was processed.
@@ -589,7 +589,7 @@ impl UiStartupGate {
         let gate = self.clone();
         let app = window.app_handle().clone();
         let spawned = std::thread::Builder::new()
-            .name("zephium-handover-watchdog".into())
+            .name("clerkoranav-handover-watchdog".into())
             .spawn(move || {
                 std::thread::sleep(UI_INITIALIZATION_TIMEOUT);
                 if gate.browser_revealed.load(Ordering::Acquire) {
@@ -817,7 +817,7 @@ impl HardExitWatchdog {
 
         let watchdog = self.clone();
         let spawned = std::thread::Builder::new()
-            .name("zephium-hard-exit".into())
+            .name("clerkoranav-hard-exit".into())
             .spawn(move || {
                 let mut deadline = watchdog
                     .deadline
@@ -1201,7 +1201,7 @@ fn request_classified_startup_failure(
     detail: &str,
 ) {
     write_diagnostic(format_args!(
-        "startup: failed to initialize Zephium: {cause}"
+        "startup: failed to initialize Clerkoranav: {cause}"
     ));
     startup_alert::show_then(app, problem, detail, request_orderly_terminal_failure);
 }
@@ -1306,7 +1306,7 @@ fn request_pre_shell_startup_failure_with_store(
     store: Arc<SqliteStore>,
 ) {
     write_diagnostic(format_args!(
-        "startup: failed to initialize Zephium: {error}"
+        "startup: failed to initialize Clerkoranav: {error}"
     ));
     let store_owner = app
         .try_state::<StartupStore>()
@@ -1334,7 +1334,7 @@ fn request_pre_shell_startup_failure_with_blocker(
     blocker: Arc<ManagedBlocker>,
 ) {
     write_diagnostic(format_args!(
-        "startup: failed to initialize Zephium: {error}"
+        "startup: failed to initialize Clerkoranav: {error}"
     ));
     let engine_owner = app
         .try_state::<StartupEngine>()
@@ -1375,18 +1375,18 @@ fn request_unrecoverable_native_failure(app: &tauri::AppHandle, reason: &str) {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct WorkChanged(zephium_ipc::work::WorkChangedV1);
+struct WorkChanged(clerkoranav_ipc::work::WorkChangedV1);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-#[tauri_specta(event_name = "zephium:work-human-changed")]
-struct WorkHumanChanged(zephium_ipc::work::WorkHumanChangedV1);
+#[tauri_specta(event_name = "clerkoranav:work-human-changed")]
+struct WorkHumanChanged(clerkoranav_ipc::work::WorkHumanChangedV1);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-#[tauri_specta(event_name = "zephium:work-decision-preference-changed")]
-struct WorkDecisionPreferenceChanged(zephium_ipc::work::WorkDecisionPreferenceChangedV1);
+#[tauri_specta(event_name = "clerkoranav:work-decision-preference-changed")]
+struct WorkDecisionPreferenceChanged(clerkoranav_ipc::work::WorkDecisionPreferenceChangedV1);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct WorkEnvironmentChanged(zephium_ipc::work::WorkEnvironmentChangedV1);
+struct WorkEnvironmentChanged(clerkoranav_ipc::work::WorkEnvironmentChangedV1);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
 struct NoteOpenRequested {
@@ -1417,59 +1417,59 @@ struct ResourceChanged {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct ItemsChanged(zephium_ipc::ItemsState);
+struct ItemsChanged(clerkoranav_ipc::ItemsState);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct TabChanged(zephium_ipc::TabView);
+struct TabChanged(clerkoranav_ipc::TabView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct FaviconsChanged(zephium_ipc::FaviconsView);
+struct FaviconsChanged(clerkoranav_ipc::FaviconsView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct ExtensionActionsChanged(zephium_ipc::ExtensionActionsView);
+struct ExtensionActionsChanged(clerkoranav_ipc::ExtensionActionsView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct ExtensionActionFailed(zephium_ipc::ExtensionActionFailedView);
+struct ExtensionActionFailed(clerkoranav_ipc::ExtensionActionFailedView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct ExtensionActionShortcut(zephium_ipc::ExtensionActionShortcutView);
+struct ExtensionActionShortcut(clerkoranav_ipc::ExtensionActionShortcutView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct WebExtensionAccessRequested(zephium_ipc::WebExtensionAccessRequestView);
+struct WebExtensionAccessRequested(clerkoranav_ipc::WebExtensionAccessRequestView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct PagePermissionPromptChanged(zephium_ipc::PagePermissionPromptView);
+struct PagePermissionPromptChanged(clerkoranav_ipc::PagePermissionPromptView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
 struct UiCommand(String);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct SearchChanged(zephium_ipc::SearchResults);
+struct SearchChanged(clerkoranav_ipc::SearchResults);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct FindChanged(zephium_ipc::FindResultView);
+struct FindChanged(clerkoranav_ipc::FindResultView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct MediaPlayerChanged(Option<zephium_ipc::MediaPlayerView>);
+struct MediaPlayerChanged(Option<clerkoranav_ipc::MediaPlayerView>);
 
-const EVENT_MEDIA_PLAYER: &str = "zephium:media-player";
+const EVENT_MEDIA_PLAYER: &str = "clerkoranav:media-player";
 
-const EVENT_FIND: &str = "zephium:find";
-
-#[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct LayoutChanged(zephium_ipc::LayoutState);
+const EVENT_FIND: &str = "clerkoranav:find";
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct RuntimeStatusChanged(zephium_ipc::RuntimeStatus);
+struct LayoutChanged(clerkoranav_ipc::LayoutState);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct BlockerStatusChanged(zephium_ipc::BlockerStatusView);
+struct RuntimeStatusChanged(clerkoranav_ipc::RuntimeStatus);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct FocusChanged(zephium_ipc::FocusStatus);
+struct BlockerStatusChanged(clerkoranav_ipc::BlockerStatusView);
 
 #[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
-struct OperationProcessed(zephium_ipc::OperationDisposition);
+struct FocusChanged(clerkoranav_ipc::FocusStatus);
+
+#[derive(Clone, Debug, Serialize, Deserialize, specta::Type, Event)]
+struct OperationProcessed(clerkoranav_ipc::OperationDisposition);
 
 #[derive(Clone, Default)]
 struct OperationLedger {
@@ -1484,7 +1484,7 @@ struct OperationLedgerInner {
 
 enum OperationRecord {
     Pending,
-    Processed(zephium_ipc::OperationDisposition),
+    Processed(clerkoranav_ipc::OperationDisposition),
 }
 
 impl OperationLedger {
@@ -1525,7 +1525,7 @@ impl OperationLedger {
     /// Records the terminal actor result before any fallible WebView delivery.
     /// Duplicate or unreserved disposition is rejected instead of overwriting
     /// the first authoritative value.
-    fn record_disposition(&self, disposition: zephium_ipc::OperationDisposition) -> bool {
+    fn record_disposition(&self, disposition: clerkoranav_ipc::OperationDisposition) -> bool {
         let mut inner = self
             .inner
             .lock()
@@ -1540,26 +1540,26 @@ impl OperationLedger {
         true
     }
 
-    fn status(&self, operation_id: &str) -> zephium_ipc::OperationStatus {
+    fn status(&self, operation_id: &str) -> clerkoranav_ipc::OperationStatus {
         if !valid_operation_id(operation_id) {
-            return zephium_ipc::OperationStatus::Unknown;
+            return clerkoranav_ipc::OperationStatus::Unknown;
         }
         let inner = self
             .inner
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         match inner.entries.get(operation_id) {
-            Some(OperationRecord::Pending) => zephium_ipc::OperationStatus::Pending,
+            Some(OperationRecord::Pending) => clerkoranav_ipc::OperationStatus::Pending,
             Some(OperationRecord::Processed(disposition)) => {
-                zephium_ipc::OperationStatus::Processed {
+                clerkoranav_ipc::OperationStatus::Processed {
                     disposition: disposition.clone(),
                 }
             }
-            None => zephium_ipc::OperationStatus::Unknown,
+            None => clerkoranav_ipc::OperationStatus::Unknown,
         }
     }
 
-    fn processed(&self) -> Vec<zephium_ipc::OperationDisposition> {
+    fn processed(&self) -> Vec<clerkoranav_ipc::OperationDisposition> {
         let inner = self
             .inner
             .lock()
@@ -1596,8 +1596,8 @@ impl OperationLedger {
 
 fn record_and_deliver_operation(
     ledger: &OperationLedger,
-    disposition: zephium_ipc::OperationDisposition,
-    deliver: impl FnOnce(&zephium_ipc::OperationDisposition) -> bool,
+    disposition: clerkoranav_ipc::OperationDisposition,
+    deliver: impl FnOnce(&clerkoranav_ipc::OperationDisposition) -> bool,
 ) -> bool {
     if !ledger.record_disposition(disposition.clone()) {
         return false;
@@ -2089,7 +2089,7 @@ pub(crate) fn emit_media_changed(app: &tauri::AppHandle, profile: &str, id: &str
         id: id.to_owned(),
         revision: revision.to_owned(),
     };
-    emit_to_privileged(app, MAIN_LABEL, "zephium:resource-changed", &event);
+    emit_to_privileged(app, MAIN_LABEL, "clerkoranav:resource-changed", &event);
 }
 
 fn emit_to_privileged<T: Serialize>(app: &tauri::AppHandle, label: &str, event: &str, payload: &T) {
@@ -2121,7 +2121,7 @@ pub(crate) fn apply_chrome_presentation(
         return ChromePresentationDispatch::Rejected;
     };
     let nonce = format!(
-        "zephium-presentation-v1:{}:{:032x}",
+        "clerkoranav-presentation-v1:{}:{:032x}",
         presentation.id,
         presentation.navigation.into_raw()
     );
@@ -2132,34 +2132,34 @@ pub(crate) fn apply_chrome_presentation(
     let script = format!(
         r#"(() => {{
   "use strict";
-  const rejected = "zephium-presentation-rejected";
+  const rejected = "clerkoranav-presentation-rejected";
   try {{
     const tab = {payload};
     const active = {active};
     window.dispatchEvent(new CustomEvent({event}, {{ detail: {{ tab, active }} }}));
     if ({settings_visible}) {{
-      const shell = document.querySelector("[data-zephium-active-tab]");
-      if (shell?.dataset.zephiumSurface !== "settings" || shell.dataset.zephiumActiveTab !== (active ?? "")) return rejected;
+      const shell = document.querySelector("[data-clerkoranav-active-tab]");
+      if (shell?.dataset.clerkoranavSurface !== "settings" || shell.dataset.clerkoranavActiveTab !== (active ?? "")) return rejected;
       return {serialized_nonce};
     }}
     let row = null;
-    for (const candidate of document.querySelectorAll("[data-zephium-tab-id]")) {{
-      if (candidate.dataset.zephiumTabId === tab.id) {{ row = candidate; break; }}
+    for (const candidate of document.querySelectorAll("[data-clerkoranav-tab-id]")) {{
+      if (candidate.dataset.clerkoranavTabId === tab.id) {{ row = candidate; break; }}
     }}
     // A background tab may have no row on screen (a closed folder, another
     // space); its content is not shown, so only a row that exists must agree.
     if (!row && active === tab.id) return rejected;
     if (row) {{
-      if (row.dataset.zephiumTabUrl !== (tab.url ?? "") ||
-          row.dataset.zephiumProjectionRevision !== tab.projection_revision) return rejected;
-      const label = row.querySelector("[data-zephium-tab-label]");
+      if (row.dataset.clerkoranavTabUrl !== (tab.url ?? "") ||
+          row.dataset.clerkoranavProjectionRevision !== tab.projection_revision) return rejected;
+      const label = row.querySelector("[data-clerkoranav-tab-label]");
       if (!label || label.textContent !== tab.title) return rejected;
     }}
-    const shell = document.querySelector("[data-zephium-active-tab]");
+    const shell = document.querySelector("[data-clerkoranav-active-tab]");
     if (!shell) return rejected;
-    if (shell.dataset.zephiumActiveTab !== (active ?? "")) return rejected;
+    if (shell.dataset.clerkoranavActiveTab !== (active ?? "")) return rejected;
     if (active === tab.id) {{
-      const address = document.querySelector("[data-zephium-address]");
+      const address = document.querySelector("[data-clerkoranav-address]");
       if (!(address instanceof HTMLInputElement)) return rejected;
       let expected = "";
       try {{ expected = new URL(tab.url).host; }} catch (_) {{ return rejected; }}
@@ -2169,7 +2169,7 @@ pub(crate) fn apply_chrome_presentation(
       }}
       if (address.value !== expected) return rejected;
     }}
-    if (active === tab.id && document.querySelector("[data-zephium-new-tab]")) return rejected;
+    if (active === tab.id && document.querySelector("[data-clerkoranav-new-tab]")) return rejected;
     void document.documentElement.getBoundingClientRect();
     return {serialized_nonce};
   }} catch (_) {{
@@ -2203,34 +2203,34 @@ pub(crate) fn apply_chrome_presentation(
 pub(crate) fn restore_browser_chrome(
     window: &WebviewWindow,
     revision: u64,
-    items: zephium_ipc::ItemsState,
+    items: clerkoranav_ipc::ItemsState,
     done: ChromePresentationCallback,
 ) -> ChromePresentationDispatch {
     let Ok(payload) = serde_json::to_string(&items) else {
         return ChromePresentationDispatch::Rejected;
     };
-    let nonce = format!("zephium-browser-return:{revision}");
+    let nonce = format!("clerkoranav-return:{revision}");
     let Ok(expected) = serde_json::to_string(&nonce) else {
         return ChromePresentationDispatch::Rejected;
     };
     let script = format!(
         r#"(() => {{
       const items = {payload};
-      window.dispatchEvent(new CustomEvent('zephium:browser-return', {{ detail: items }}));
-      const shell = document.querySelector('[data-zephium-active-tab]');
-      if (!shell || shell.dataset.zephiumSurface !== 'browse' || shell.dataset.zephiumActiveTab !== (items.active ?? '')) return '';
+      window.dispatchEvent(new CustomEvent('clerkoranav:browser-return', {{ detail: items }}));
+      const shell = document.querySelector('[data-clerkoranav-active-tab]');
+      if (!shell || shell.dataset.clerkoranavSurface !== 'browse' || shell.dataset.clerkoranavActiveTab !== (items.active ?? '')) return '';
       const active = items.tabs.find(tab => tab.id === items.active);
       if (active) {{
-        const rows = [...document.querySelectorAll('[data-zephium-tab-id]')].filter(row => row.dataset.zephiumTabId === active.id);
+        const rows = [...document.querySelectorAll('[data-clerkoranav-tab-id]')].filter(row => row.dataset.clerkoranavTabId === active.id);
         if (rows.length !== 1) return '';
         const row = rows[0];
-        if (row.dataset.zephiumTabUrl !== (active.url ?? '') || row.dataset.zephiumProjectionRevision !== active.projection_revision || row.querySelector('[data-zephium-tab-label]')?.textContent !== active.title) return '';
-        const address = document.querySelector('[data-zephium-address]');
+        if (row.dataset.clerkoranavTabUrl !== (active.url ?? '') || row.dataset.clerkoranavProjectionRevision !== active.projection_revision || row.querySelector('[data-clerkoranav-tab-label]')?.textContent !== active.title) return '';
+        const address = document.querySelector('[data-clerkoranav-address]');
         if (!(address instanceof HTMLInputElement)) return '';
         const host = active.url ? new URL(active.url).host : '';
         if (address.value !== host) {{ address.value = host; address.dispatchEvent(new Event('input', {{ bubbles: true }})); }}
         if (address.value !== host) return '';
-        if (!!document.querySelector('[data-zephium-new-tab]') !== ((active.content ?? 'web') === 'web' && !active.url && !active.loading)) return '';
+        if (!!document.querySelector('[data-clerkoranav-new-tab]') !== ((active.content ?? 'web') === 'web' && !active.url && !active.loading)) return '';
       }}
       void document.documentElement.getBoundingClientRect();
       return {expected};
@@ -2338,7 +2338,7 @@ const MAX_COMMAND_ID_BYTES: usize = 128;
 const MAX_KEPT_SITE_ID_BYTES: usize = 32;
 const MAX_PROFILE_NAME_BYTES: usize = 256;
 const MAX_WINDOW_COORDINATE: f64 = 1_000_000.0;
-use zephium_core::layout::{MAX_SIDEBAR_WIDTH, MIN_SIDEBAR_WIDTH};
+use clerkoranav_core::layout::{MAX_SIDEBAR_WIDTH, MIN_SIDEBAR_WIDTH};
 
 /// The tab a native context menu was opened for, and the document whose
 /// camera or microphone it showed in use, if any.
@@ -2352,14 +2352,14 @@ struct TabMenuTarget(std::sync::Mutex<Option<TabMenuArmed>>);
 
 type TabMenuArmed = (
     ItemId,
-    Option<zephium_core::ports::engine::NavigationPresentationId>,
+    Option<clerkoranav_core::ports::engine::NavigationPresentationId>,
 );
 
 impl TabMenuTarget {
     fn arm(
         &self,
         id: ItemId,
-        capture: Option<zephium_core::ports::engine::NavigationPresentationId>,
+        capture: Option<clerkoranav_core::ports::engine::NavigationPresentationId>,
     ) -> bool {
         match self.0.lock() {
             Ok(mut slot) => {
@@ -2500,29 +2500,29 @@ fn sidebar_resize_revision(revision: f64) -> Option<u64> {
 }
 
 fn setting_value_allowed(key: &str, value: &str) -> bool {
-    zephium_core::preferences::value_allowed(key, value)
+    clerkoranav_core::preferences::value_allowed(key, value)
 }
 
-fn search_action_in_bounds(action: &zephium_ipc::SearchAction) -> bool {
-    use zephium_ipc::SearchAction;
+fn search_action_in_bounds(action: &clerkoranav_ipc::SearchAction) -> bool {
+    use clerkoranav_ipc::SearchAction;
 
     match action {
-        SearchAction::OpenNote { id } => zephium_core::resources::valid_id(id),
+        SearchAction::OpenNote { id } => clerkoranav_core::resources::valid_id(id),
         SearchAction::ActivateTab { id } => bounded(id, MAX_ITEM_ID_BYTES),
         SearchAction::OpenUrl { url } => bounded(url, MAX_NAVIGATION_INPUT_BYTES),
         // The launcher may only run registry commands. Context-menu actions
         // resolve against an armed target and are reachable from main chrome
         // alone; the panel must never be able to replay one.
         SearchAction::RunCommand { id } => {
-            bounded(id, MAX_COMMAND_ID_BYTES) && zephium_core::commands::get(id).is_some()
+            bounded(id, MAX_COMMAND_ID_BYTES) && clerkoranav_core::commands::get(id).is_some()
         }
     }
 }
 
 // Ids arrive as ULID strings from a semi-trusted webview; anything that does
 // not parse is dropped here, before it reaches the shell.
-fn rejected_operation() -> zephium_ipc::OperationAdmission {
-    zephium_ipc::OperationAdmission {
+fn rejected_operation() -> clerkoranav_ipc::OperationAdmission {
+    clerkoranav_ipc::OperationAdmission {
         operation_id: None,
         accepted: false,
     }
@@ -2532,9 +2532,9 @@ fn finish_operation_admission(
     ledger: &OperationLedger,
     operation_id: String,
     accepted: bool,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if accepted {
-        zephium_ipc::OperationAdmission {
+        clerkoranav_ipc::OperationAdmission {
             operation_id: Some(operation_id),
             accepted: true,
         }
@@ -2551,7 +2551,7 @@ fn dispatch_operation(
     app: &tauri::AppHandle,
     shell: &Handle,
     command: Command,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     let Ok(sequence) = NEXT_OPERATION_ID
         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
     else {
@@ -2573,7 +2573,7 @@ fn dispatch_with_id(
     shell: &Handle,
     id: &str,
     cmd: impl FnOnce(ItemId) -> Command,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !bounded(id, MAX_ITEM_ID_BYTES) {
         return rejected_operation();
     }
@@ -2600,11 +2600,11 @@ async fn blocker_stats(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     profile: String,
-) -> Result<zephium_ipc::BlockerStatsView, ()> {
+) -> Result<clerkoranav_ipc::BlockerStatsView, ()> {
     if !authorize(&caller, CallerPolicy::Main, "blocker_stats") {
         return Err(());
     }
-    let Some(profile) = zephium_core::ids::ProfileId::parse(&profile) else {
+    let Some(profile) = clerkoranav_core::ids::ProfileId::parse(&profile) else {
         return Err(());
     };
     if BLOCKER_STATS_QUERY_IN_FLIGHT
@@ -2632,15 +2632,15 @@ async fn blocker_stats(
 async fn blocker_status(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-) -> Result<zephium_ipc::BlockerStatusView, ()> {
+) -> Result<clerkoranav_ipc::BlockerStatusView, ()> {
     if !authorize(&caller, CallerPolicy::Main, "blocker_status") {
-        return Ok(zephium_ipc::BlockerStatusView::unavailable());
+        return Ok(clerkoranav_ipc::BlockerStatusView::unavailable());
     }
     if BLOCKER_STATUS_QUERY_IN_FLIGHT
         .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
         .is_err()
     {
-        return Ok(zephium_ipc::BlockerStatusView::unavailable());
+        return Ok(clerkoranav_ipc::BlockerStatusView::unavailable());
     }
     let _query_guard = AtomicFlagReset(&BLOCKER_STATUS_QUERY_IN_FLIGHT);
     let request = shell.focused_content_policy_status();
@@ -2648,7 +2648,7 @@ async fn blocker_status(
         request.recv_timeout(BLOCKER_STATUS_QUERY_TIMEOUT)
     })
     .await
-    .unwrap_or_else(|_| zephium_ipc::BlockerStatusView::unavailable());
+    .unwrap_or_else(|_| clerkoranav_ipc::BlockerStatusView::unavailable());
     Ok(status)
 }
 
@@ -2658,7 +2658,7 @@ fn blocker_set_enabled(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     enabled: bool,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "blocker_set_enabled") {
         return rejected_operation();
     }
@@ -2676,19 +2676,19 @@ static BLOCKER_PICKER_QUERY_IN_FLIGHT: AtomicBool = AtomicBool::new(false);
 async fn blocker_picker(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-    context: zephium_ipc::BlockerSiteContext,
-    action: zephium_ipc::BlockerPickerAction,
-) -> Result<Option<zephium_ipc::BlockerPickerView>, ()> {
+    context: clerkoranav_ipc::BlockerSiteContext,
+    action: clerkoranav_ipc::BlockerPickerAction,
+) -> Result<Option<clerkoranav_ipc::BlockerPickerView>, ()> {
     if !authorize(&caller, CallerPolicy::Main, "blocker_picker")
         || context.profile.len() > 64
         || context.tab.len() > 64
         || context.site.len() > 253
         || context.revision.len() != 16
         || match &action {
-            zephium_ipc::BlockerPickerAction::Start => false,
-            zephium_ipc::BlockerPickerAction::Read { session }
-            | zephium_ipc::BlockerPickerAction::Preview { session, .. }
-            | zephium_ipc::BlockerPickerAction::Stop { session } => session.len() != 16,
+            clerkoranav_ipc::BlockerPickerAction::Start => false,
+            clerkoranav_ipc::BlockerPickerAction::Read { session }
+            | clerkoranav_ipc::BlockerPickerAction::Preview { session, .. }
+            | clerkoranav_ipc::BlockerPickerAction::Stop { session } => session.len() != 16,
         }
         || BLOCKER_PICKER_QUERY_IN_FLIGHT
             .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
@@ -2714,22 +2714,22 @@ async fn blocker_picker(
 fn blocker_site_change(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-    context: zephium_ipc::BlockerSiteContext,
-    action: zephium_ipc::BlockerSiteAction,
-) -> zephium_ipc::OperationAdmission {
+    context: clerkoranav_ipc::BlockerSiteContext,
+    action: clerkoranav_ipc::BlockerSiteAction,
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "blocker_site_change")
         || context.profile.len() > 64
         || context.tab.len() > 64
         || context.site.len() > 253
         || context.revision.len() != 16
         || match &action {
-            zephium_ipc::BlockerSiteAction::SaveSelection { session, selection } => {
+            clerkoranav_ipc::BlockerSiteAction::SaveSelection { session, selection } => {
                 session.len() != 16 || selection.len() != 64
             }
-            zephium_ipc::BlockerSiteAction::Pause { .. }
-            | zephium_ipc::BlockerSiteAction::Retry => false,
-            zephium_ipc::BlockerSiteAction::SetHideEnabled { id, .. }
-            | zephium_ipc::BlockerSiteAction::RemoveHide { id } => id.len() != 16,
+            clerkoranav_ipc::BlockerSiteAction::Pause { .. }
+            | clerkoranav_ipc::BlockerSiteAction::Retry => false,
+            clerkoranav_ipc::BlockerSiteAction::SetHideEnabled { id, .. }
+            | clerkoranav_ipc::BlockerSiteAction::RemoveHide { id } => id.len() != 16,
         }
     {
         return rejected_operation();
@@ -2750,7 +2750,7 @@ fn blocker_retry(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     failed_generation: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "blocker_retry")
         || failed_generation.len() != 16
         || !failed_generation
@@ -2761,7 +2761,7 @@ fn blocker_retry(
     }
     let Some(failed_generation) = u64::from_str_radix(&failed_generation, 16)
         .ok()
-        .and_then(zephium_core::blocker::ContentPolicyGeneration::new)
+        .and_then(clerkoranav_core::blocker::ContentPolicyGeneration::new)
     else {
         return rejected_operation();
     };
@@ -2777,7 +2777,7 @@ fn blocker_retry(
 fn blocker_refresh_sources(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "blocker_refresh_sources") {
         return rejected_operation();
     }
@@ -2790,7 +2790,7 @@ fn blocker_refresh_sources(
 
 #[tauri::command]
 #[specta::specta]
-fn tabs_open(caller: WebviewWindow, shell: State<'_, Handle>) -> zephium_ipc::OperationAdmission {
+fn tabs_open(caller: WebviewWindow, shell: State<'_, Handle>) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_open") {
         return rejected_operation();
     }
@@ -2803,7 +2803,7 @@ fn tabs_activate(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_activate") {
         return rejected_operation();
     }
@@ -2816,7 +2816,7 @@ fn tabs_close(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_close") {
         return rejected_operation();
     }
@@ -2831,7 +2831,7 @@ fn tabs_set_essential(
     id: String,
     essential: bool,
     before: Option<String>,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_set_essential")
         || !bounded(&id, MAX_ITEM_ID_BYTES)
     {
@@ -2867,7 +2867,7 @@ fn essentials_keep(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     site: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize_onboarding(&caller, "essentials_keep") || !bounded(&site, MAX_KEPT_SITE_ID_BYTES)
     {
         return rejected_operation();
@@ -2881,7 +2881,7 @@ fn essentials_release(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     site: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize_onboarding(&caller, "essentials_release")
         || !bounded(&site, MAX_KEPT_SITE_ID_BYTES)
     {
@@ -2896,7 +2896,7 @@ fn profile_rename(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     name: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize_onboarding(&caller, "profile_rename") || !bounded(&name, MAX_PROFILE_NAME_BYTES) {
         return rejected_operation();
     }
@@ -2914,7 +2914,7 @@ fn tabs_navigate(
     shell: State<'_, Handle>,
     id: String,
     input: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_navigate")
         || !bounded(&input, MAX_NAVIGATION_INPUT_BYTES)
     {
@@ -2926,7 +2926,7 @@ fn tabs_navigate(
     })
 }
 
-/// Shows the folder with Zephium's local log and crash report.
+/// Shows the folder with Clerkoranav's local log and crash report.
 #[tauri::command]
 #[specta::specta]
 fn diagnostics_show_logs(caller: WebviewWindow) -> bool {
@@ -2939,17 +2939,17 @@ fn tabs_answer_page_request(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-    answer: zephium_ipc::PageRequestAnswer,
-) -> zephium_ipc::OperationAdmission {
+    answer: clerkoranav_ipc::PageRequestAnswer,
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_answer_page_request") {
         return rejected_operation();
     }
     let decision = match answer {
-        zephium_ipc::PageRequestAnswer::Allow => zephium_app::PageRequestDecision::Allow,
-        zephium_ipc::PageRequestAnswer::AlwaysAllow => {
-            zephium_app::PageRequestDecision::AlwaysAllow
+        clerkoranav_ipc::PageRequestAnswer::Allow => clerkoranav_app::PageRequestDecision::Allow,
+        clerkoranav_ipc::PageRequestAnswer::AlwaysAllow => {
+            clerkoranav_app::PageRequestDecision::AlwaysAllow
         }
-        zephium_ipc::PageRequestAnswer::Dismiss => zephium_app::PageRequestDecision::Dismiss,
+        clerkoranav_ipc::PageRequestAnswer::Dismiss => clerkoranav_app::PageRequestDecision::Dismiss,
     };
     dispatch_with_id(caller.app_handle(), &shell, &id, |id| {
         Command::AnswerPageRequest { id, decision }
@@ -2965,10 +2965,10 @@ fn tabs_answer_sign_in(
     shell: State<'_, Handle>,
     id: String,
     request: u32,
-    credentials: Option<zephium_ipc::SignInCredentials>,
-) -> zephium_ipc::OperationAdmission {
+    credentials: Option<clerkoranav_ipc::SignInCredentials>,
+) -> clerkoranav_ipc::OperationAdmission {
     let credentials = credentials
-        .map(|typed| zephium_core::http_auth::HttpCredentials::new(typed.username, typed.password));
+        .map(|typed| clerkoranav_core::http_auth::HttpCredentials::new(typed.username, typed.password));
     if !authorize(&caller, CallerPolicy::Main, "tabs_answer_sign_in") {
         return rejected_operation();
     }
@@ -2991,7 +2991,7 @@ fn tabs_continue_past_certificate(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(
         &caller,
         CallerPolicy::Main,
@@ -3013,7 +3013,7 @@ fn tabs_reload(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_reload") {
         return rejected_operation();
     }
@@ -3027,7 +3027,7 @@ fn tab_set_muted(
     shell: State<'_, Handle>,
     id: String,
     muted: bool,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tab_set_muted") {
         return rejected_operation();
     }
@@ -3042,8 +3042,8 @@ fn media_player(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-    action: zephium_ipc::MediaPlayerAction,
-) -> zephium_ipc::OperationAdmission {
+    action: clerkoranav_ipc::MediaPlayerAction,
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "media_player") {
         return rejected_operation();
     }
@@ -3058,7 +3058,7 @@ fn tabs_back(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_back") {
         return rejected_operation();
     }
@@ -3071,14 +3071,14 @@ fn tabs_forward(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_forward") {
         return rejected_operation();
     }
     dispatch_with_id(caller.app_handle(), &shell, &id, Command::GoForward)
 }
 
-fn work_pane_rect(rect: zephium_ipc::WorkPaneRect) -> Option<zephium_core::geometry::Rect> {
+fn work_pane_rect(rect: clerkoranav_ipc::WorkPaneRect) -> Option<clerkoranav_core::geometry::Rect> {
     (point_in_bounds(rect.x, rect.y)
         && rect.width.is_finite()
         && rect.height.is_finite()
@@ -3086,7 +3086,7 @@ fn work_pane_rect(rect: zephium_ipc::WorkPaneRect) -> Option<zephium_core::geome
         && rect.height > 0.0
         && rect.width <= MAX_WINDOW_COORDINATE
         && rect.height <= MAX_WINDOW_COORDINATE)
-        .then(|| zephium_core::geometry::Rect::new(rect.x, rect.y, rect.width, rect.height))
+        .then(|| clerkoranav_core::geometry::Rect::new(rect.x, rect.y, rect.width, rect.height))
 }
 
 fn trusted_web_url(url: &str) -> bool {
@@ -3107,9 +3107,9 @@ fn trusted_web_url(url: &str) -> bool {
 fn work_pane_show(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-    target: zephium_ipc::WorkPaneTarget,
-    rect: zephium_ipc::WorkPaneRect,
-) -> zephium_ipc::OperationAdmission {
+    target: clerkoranav_ipc::WorkPaneTarget,
+    rect: clerkoranav_ipc::WorkPaneRect,
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "work_pane_show") {
         return rejected_operation();
     }
@@ -3117,20 +3117,20 @@ fn work_pane_show(
         return rejected_operation();
     };
     let target = match target {
-        zephium_ipc::WorkPaneTarget::Tab { id } => {
+        clerkoranav_ipc::WorkPaneTarget::Tab { id } => {
             if !bounded(&id, MAX_ITEM_ID_BYTES) {
                 return rejected_operation();
             }
             match ItemId::parse(&id) {
-                Some(id) => zephium_app::WorkPaneTarget::Tab(id),
+                Some(id) => clerkoranav_app::WorkPaneTarget::Tab(id),
                 None => return rejected_operation(),
             }
         }
-        zephium_ipc::WorkPaneTarget::Url { url } => {
+        clerkoranav_ipc::WorkPaneTarget::Url { url } => {
             if !trusted_web_url(&url) {
                 return rejected_operation();
             }
-            zephium_app::WorkPaneTarget::Url(url)
+            clerkoranav_app::WorkPaneTarget::Url(url)
         }
     };
     dispatch_operation(
@@ -3145,7 +3145,7 @@ fn work_pane_show(
 fn work_pane_set_rect(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-    rect: zephium_ipc::WorkPaneRect,
+    rect: clerkoranav_ipc::WorkPaneRect,
     generation: u32,
 ) {
     if !authorize(&caller, CallerPolicy::Main, "work_pane_set_rect") {
@@ -3162,7 +3162,7 @@ fn work_pane_set_rect(
 fn work_pane_hide(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "work_pane_hide") {
         return rejected_operation();
     }
@@ -3176,7 +3176,7 @@ fn tabs_split(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     other: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_split") {
         return rejected_operation();
     }
@@ -3193,7 +3193,7 @@ fn tabs_split(
 fn tabs_unsplit(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_unsplit") {
         return rejected_operation();
     }
@@ -3206,7 +3206,7 @@ fn tabs_leave_split(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tabs_leave_split")
         || !bounded(&id, MAX_ITEM_ID_BYTES)
     {
@@ -3232,7 +3232,7 @@ fn extension_action_invoke(
     anchor_y: f64,
     anchor_width: f64,
     anchor_height: f64,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "extension_action_invoke")
         || shutdown_started(caller.app_handle())
         || !bounded(&profile_id, MAX_ITEM_ID_BYTES)
@@ -3297,7 +3297,7 @@ fn extension_action_invoke(
     admission
 }
 
-fn rejected_extension_action(stage: &'static str) -> zephium_ipc::OperationAdmission {
+fn rejected_extension_action(stage: &'static str) -> clerkoranav_ipc::OperationAdmission {
     diagnostic!("extensions: toolbar action IPC rejected at {stage}");
     rejected_operation()
 }
@@ -3324,7 +3324,7 @@ fn page_permission_respond(
     item_id: String,
     request_id: String,
     decision: PagePermissionPromptDecisionInput,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "page_permission_respond")
         || shutdown_started(caller.app_handle())
         || !bounded(&profile_id, MAX_ITEM_ID_BYTES)
@@ -3341,7 +3341,7 @@ fn page_permission_respond(
         return rejected_operation();
     };
     let Some(request) = fixed_nonzero_hex(&request_id)
-        .and_then(zephium_core::permissions::PagePermissionRequestId::new)
+        .and_then(clerkoranav_core::permissions::PagePermissionRequestId::new)
     else {
         return rejected_operation();
     };
@@ -3388,13 +3388,13 @@ async fn site_permissions(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     origin: Option<String>,
-) -> Result<zephium_ipc::SitePermissionsView, ()> {
+) -> Result<clerkoranav_ipc::SitePermissionsView, ()> {
     if !authorize(&caller, CallerPolicy::Main, "site_permissions") {
         return Err(());
     }
     let origin = match origin {
         Some(origin) => {
-            Some(zephium_core::permissions::PageOrigin::parse_exact(&origin).map_err(|_| ())?)
+            Some(clerkoranav_core::permissions::PageOrigin::parse_exact(&origin).map_err(|_| ())?)
         }
         None => None,
     };
@@ -3426,17 +3426,17 @@ fn site_permission_set(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     origin: String,
-    kind: zephium_ipc::SitePermissionKindView,
-    decision: Option<zephium_ipc::SitePermissionDecisionView>,
-) -> zephium_ipc::OperationAdmission {
-    use zephium_core::permissions::{RememberedPagePermission, SitePermissionKind as Kind};
-    use zephium_ipc::SitePermissionKindView as View;
+    kind: clerkoranav_ipc::SitePermissionKindView,
+    decision: Option<clerkoranav_ipc::SitePermissionDecisionView>,
+) -> clerkoranav_ipc::OperationAdmission {
+    use clerkoranav_core::permissions::{RememberedPagePermission, SitePermissionKind as Kind};
+    use clerkoranav_ipc::SitePermissionKindView as View;
     if !authorize(&caller, CallerPolicy::Main, "site_permission_set")
         || shutdown_started(caller.app_handle())
     {
         return rejected_operation();
     }
-    let Ok(origin) = zephium_core::permissions::PageOrigin::parse_exact(&origin) else {
+    let Ok(origin) = clerkoranav_core::permissions::PageOrigin::parse_exact(&origin) else {
         return rejected_operation();
     };
     let kind = match kind {
@@ -3452,8 +3452,8 @@ fn site_permission_set(
         View::Popups => Kind::Popups,
     };
     let decision = decision.map(|decision| match decision {
-        zephium_ipc::SitePermissionDecisionView::Allow => RememberedPagePermission::Allow,
-        zephium_ipc::SitePermissionDecisionView::Block => RememberedPagePermission::Deny,
+        clerkoranav_ipc::SitePermissionDecisionView::Allow => RememberedPagePermission::Allow,
+        clerkoranav_ipc::SitePermissionDecisionView::Block => RememberedPagePermission::Deny,
     });
     dispatch_operation(
         caller.app_handle(),
@@ -3472,7 +3472,7 @@ fn profiles_delete(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
     profile: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "profiles_delete")
         || !bounded(&profile, MAX_ITEM_ID_BYTES)
     {
@@ -3491,14 +3491,14 @@ fn operation_status(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     operation_id: String,
-) -> zephium_ipc::OperationStatus {
+) -> clerkoranav_ipc::OperationStatus {
     if !authorize(&caller, CallerPolicy::Main, "operation_status")
         || !valid_operation_id(&operation_id)
     {
-        return zephium_ipc::OperationStatus::Unknown;
+        return clerkoranav_ipc::OperationStatus::Unknown;
     }
     app.try_state::<OperationLedger>()
-        .map_or(zephium_ipc::OperationStatus::Unknown, |ledger| {
+        .map_or(clerkoranav_ipc::OperationStatus::Unknown, |ledger| {
             ledger.status(&operation_id)
         })
 }
@@ -3508,7 +3508,7 @@ fn operation_status(
 fn operations_reconcile(
     caller: WebviewWindow,
     app: tauri::AppHandle,
-) -> Vec<zephium_ipc::OperationDisposition> {
+) -> Vec<clerkoranav_ipc::OperationDisposition> {
     if !authorize(&caller, CallerPolicy::Main, "operations_reconcile") {
         return Vec::new();
     }
@@ -3533,7 +3533,7 @@ fn operation_acknowledge(
         .is_some_and(|ledger| ledger.acknowledge(&operation_id))
 }
 
-const SETTING_KEYS: &[&str] = zephium_core::preferences::KEYS;
+const SETTING_KEYS: &[&str] = clerkoranav_core::preferences::KEYS;
 
 /// The person's overrides, for menus built on demand.
 fn keymap_overrides(app: &tauri::AppHandle) -> std::collections::HashMap<String, String> {
@@ -3631,8 +3631,8 @@ fn apply_native_theme(app: &tauri::AppHandle, mode: &str) {
     reinstall_native_materials(app);
 }
 
-fn accepted_ui_operation() -> zephium_ipc::OperationAdmission {
-    zephium_ipc::OperationAdmission {
+fn accepted_ui_operation() -> clerkoranav_ipc::OperationAdmission {
+    clerkoranav_ipc::OperationAdmission {
         operation_id: None,
         accepted: true,
     }
@@ -3653,7 +3653,7 @@ fn toggle_window_fullscreen(window: &WebviewWindow) {
     let _ = changed;
 }
 
-fn execute_command(app: &tauri::AppHandle, id: &str) -> zephium_ipc::OperationAdmission {
+fn execute_command(app: &tauri::AppHandle, id: &str) -> clerkoranav_ipc::OperationAdmission {
     if id == "browser.quit" {
         app.exit(0);
         return accepted_ui_operation();
@@ -3661,7 +3661,7 @@ fn execute_command(app: &tauri::AppHandle, id: &str) -> zephium_ipc::OperationAd
     if shutdown_started(app) {
         return rejected_operation();
     }
-    let id = zephium_core::commands::runs_as(id);
+    let id = clerkoranav_core::commands::runs_as(id);
     // A feature switched off has no way in, from any menu, key or launcher.
     if !app
         .try_state::<keymap::Keymap>()
@@ -3707,7 +3707,7 @@ fn execute_command(app: &tauri::AppHandle, id: &str) -> zephium_ipc::OperationAd
         return execute_command(app, "browser.settings");
     }
     if id == help::MENU {
-        let resolved = zephium_core::commands::resolve(&keymap_overrides(app));
+        let resolved = clerkoranav_core::commands::resolve(&keymap_overrides(app));
         let menu = build_command_menu_item(app, &resolved, "settings.shortcuts")
             .and_then(|shortcuts| help::build_popup(app, &shortcuts));
         return match (app.get_webview_window(MAIN_LABEL), menu) {
@@ -3807,14 +3807,14 @@ fn execute_command(app: &tauri::AppHandle, id: &str) -> zephium_ipc::OperationAd
     }
     if let Some(destination) = id.strip_prefix("browser.") {
         let page = match destination {
-            "work" => Some(zephium_app::BrowserPage::Work),
-            "settings" => Some(zephium_app::BrowserPage::Settings),
-            "extensions" => Some(zephium_app::BrowserPage::Extensions),
-            "history" => Some(zephium_app::BrowserPage::History),
-            "downloads" => Some(zephium_app::BrowserPage::Downloads),
-            "tasks" => Some(zephium_app::BrowserPage::Tasks),
-            "notes" => Some(zephium_app::BrowserPage::Notes),
-            "time" => Some(zephium_app::BrowserPage::Time),
+            "work" => Some(clerkoranav_app::BrowserPage::Work),
+            "settings" => Some(clerkoranav_app::BrowserPage::Settings),
+            "extensions" => Some(clerkoranav_app::BrowserPage::Extensions),
+            "history" => Some(clerkoranav_app::BrowserPage::History),
+            "downloads" => Some(clerkoranav_app::BrowserPage::Downloads),
+            "tasks" => Some(clerkoranav_app::BrowserPage::Tasks),
+            "notes" => Some(clerkoranav_app::BrowserPage::Notes),
+            "time" => Some(clerkoranav_app::BrowserPage::Time),
             "return" => None,
             _ => return rejected_operation(),
         };
@@ -3883,7 +3883,7 @@ fn execute_command(app: &tauri::AppHandle, id: &str) -> zephium_ipc::OperationAd
                 dispatch_operation(app, &shell, Command::Run(id.to_string()))
             });
     }
-    if zephium_core::commands::get(id).is_some() {
+    if clerkoranav_core::commands::get(id).is_some() {
         if let Some(shell) = app.try_state::<Handle>() {
             return dispatch_operation(app, &shell, Command::Run(id.to_string()));
         }
@@ -3897,7 +3897,7 @@ fn execute_command(app: &tauri::AppHandle, id: &str) -> zephium_ipc::OperationAd
 fn execute_tab_menu_action(
     app: &tauri::AppHandle,
     action: &str,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     let Some(target) = app.try_state::<TabMenuTarget>() else {
         return rejected_operation();
     };
@@ -3985,7 +3985,7 @@ fn run_command(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     id: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "run_command") || !bounded(&id, MAX_COMMAND_ID_BYTES)
     {
         return rejected_operation();
@@ -4001,7 +4001,7 @@ fn newtab_search_context(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     tab_id: String,
-) -> Option<zephium_ipc::SearchContext> {
+) -> Option<clerkoranav_ipc::SearchContext> {
     if !authorize(&caller, CallerPolicy::Main, "newtab_search_context")
         || ItemId::parse(&tab_id).is_none()
     {
@@ -4024,7 +4024,7 @@ fn newtab_search(
     app: tauri::AppHandle,
     shell: State<'_, Handle>,
     query: String,
-    context: zephium_ipc::SearchContext,
+    context: clerkoranav_ipc::SearchContext,
 ) -> bool {
     if !authorize(&caller, CallerPolicy::Main, "newtab_search")
         || !bounded(&query, MAX_LAUNCHER_QUERY_BYTES)
@@ -4042,7 +4042,7 @@ fn newtab_search(
     accepted
 }
 
-fn newtab_context_valid(context: &zephium_ipc::SearchContext) -> bool {
+fn newtab_context_valid(context: &clerkoranav_ipc::SearchContext) -> bool {
     context
         .session_id
         .strip_prefix("newtab:")
@@ -4066,7 +4066,7 @@ fn newtab_context_valid(context: &zephium_ipc::SearchContext) -> bool {
 fn newtab_cancel(
     caller: WebviewWindow,
     shell: State<'_, Handle>,
-    context: zephium_ipc::SearchContext,
+    context: clerkoranav_ipc::SearchContext,
 ) -> bool {
     if !authorize(&caller, CallerPolicy::Main, "newtab_cancel") || !newtab_context_valid(&context) {
         return false;
@@ -4083,9 +4083,9 @@ fn newtab_run(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     shell: State<'_, Handle>,
-    action: zephium_ipc::SearchAction,
-    context: zephium_ipc::SearchContext,
-) -> zephium_ipc::OperationAdmission {
+    action: clerkoranav_ipc::SearchAction,
+    context: clerkoranav_ipc::SearchContext,
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "newtab_run")
         || !newtab_context_valid(&context)
         || !search_action_in_bounds(&action)
@@ -4143,10 +4143,10 @@ fn launcher_search(
 fn launcher_run(
     caller: WebviewWindow,
     app: tauri::AppHandle,
-    action: zephium_ipc::SearchAction,
-    context: zephium_ipc::SearchContext,
+    action: clerkoranav_ipc::SearchAction,
+    context: clerkoranav_ipc::SearchContext,
     background: bool,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Panel, "launcher_run") || !search_action_in_bounds(&action)
     {
         return rejected_operation();
@@ -4169,7 +4169,7 @@ fn launcher_run(
     }
     // Only an address can be sent behind the current tab; every other action
     // is about where the user is going next.
-    let background = background && matches!(action, zephium_ipc::SearchAction::OpenUrl { .. });
+    let background = background && matches!(action, clerkoranav_ipc::SearchAction::OpenUrl { .. });
     if !overlay.arm_action(&operation_id, &context, background) {
         return finish_operation_admission(&ledger, operation_id, false);
     }
@@ -4335,9 +4335,9 @@ async fn resource_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_ipc::ResourceCall,
-) -> zephium_ipc::ResourceReply {
-    use zephium_core::resources::{ResourceError, ResourceReply, ResourceResponse};
+    call: clerkoranav_ipc::ResourceCall,
+) -> clerkoranav_ipc::ResourceReply {
+    use clerkoranav_core::resources::{ResourceError, ResourceReply, ResourceResponse};
     let failed = |error| ResourceReply {
         profile: None,
         response: ResourceResponse::Error { error },
@@ -4366,11 +4366,11 @@ async fn resource_call(
     if !shell.dispatch(Command::ResourceCall {
         expected_profile,
         call: Arc::new(call),
-        done: zephium_app::ResourceCompletion::new(move |reply| {
+        done: clerkoranav_app::ResourceCompletion::new(move |reply| {
             let _permit = permit;
             let changed = match &reply.response {
                 ResourceResponse::Applied { record, .. } => {
-                    use zephium_core::resources::ResourceKind;
+                    use clerkoranav_core::resources::ResourceKind;
                     match record.draft.kind() {
                         ResourceKind::Task => Some(ResourceChangeKind::Task),
                         ResourceKind::Object => Some(ResourceChangeKind::Object),
@@ -4393,7 +4393,7 @@ async fn resource_call(
                 };
                 // The launcher never hosts a resource view, so waking it for
                 // every write would only cost a hidden WebView work.
-                emit_to_privileged(&app, MAIN_LABEL, "zephium:resource-changed", &event);
+                emit_to_privileged(&app, MAIN_LABEL, "clerkoranav:resource-changed", &event);
             }
             let _ = send.send(reply);
         }),
@@ -4415,10 +4415,10 @@ fn browser_open_url(
     shell: State<'_, Handle>,
     url: String,
     new_tab: bool,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Both, "browser_open_url")
         || !bounded(&url, MAX_NAVIGATION_INPUT_BYTES)
-        || !zephium_core::navigation::is_allowed_str(&url)
+        || !clerkoranav_core::navigation::is_allowed_str(&url)
     {
         return rejected_operation();
     }
@@ -4438,9 +4438,9 @@ async fn download_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_core::downloads::DownloadCall,
-) -> zephium_core::downloads::DownloadResponse {
-    use zephium_core::downloads::{DownloadCompletion, DownloadError, DownloadResponse};
+    call: clerkoranav_core::downloads::DownloadCall,
+) -> clerkoranav_core::downloads::DownloadResponse {
+    use clerkoranav_core::downloads::{DownloadCompletion, DownloadError, DownloadResponse};
     let failed = |error| DownloadResponse::Error { error };
     if !authorize(&caller, CallerPolicy::Both, "download_call") || shutdown_started(&app) {
         return failed(DownloadError::Unavailable);
@@ -4458,7 +4458,7 @@ async fn download_call(
         return failed(DownloadError::Capacity);
     };
     let (send, receive) = tokio::sync::oneshot::channel();
-    let interactive = matches!(call, zephium_core::downloads::DownloadCall::ChooseDirectory);
+    let interactive = matches!(call, clerkoranav_core::downloads::DownloadCall::ChooseDirectory);
     let shell = app.state::<Handle>().inner().clone();
     if !shell.dispatch(Command::DownloadCall {
         expected_profile: profile,
@@ -4522,7 +4522,7 @@ fn favicon_probe(
     else {
         return false;
     };
-    if origins.len() > zephium_core::ports::store::MAX_FAVICON_BATCH_ORIGINS
+    if origins.len() > clerkoranav_core::ports::store::MAX_FAVICON_BATCH_ORIGINS
         || origins.iter().any(|origin| origin.len() > 2048)
     {
         return false;
@@ -4537,9 +4537,9 @@ async fn history_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_ipc::HistoryCall,
-) -> zephium_ipc::HistoryResponse {
-    use zephium_ipc::{HistoryError, HistoryResponse};
+    call: clerkoranav_ipc::HistoryCall,
+) -> clerkoranav_ipc::HistoryResponse {
+    use clerkoranav_ipc::{HistoryError, HistoryResponse};
     let failed = |error| HistoryResponse::Error { error };
     if !authorize(&caller, CallerPolicy::Both, "history_call") || shutdown_started(&app) {
         return failed(HistoryError::Unavailable);
@@ -4561,7 +4561,7 @@ async fn history_call(
     if !shell.dispatch(Command::HistoryCall {
         expected_profile,
         call: Box::new(call),
-        done: zephium_app::HistoryCompletion::new(move |response| {
+        done: clerkoranav_app::HistoryCompletion::new(move |response| {
             let _permit = permit;
             let _ = send.send(response);
         }),
@@ -4583,9 +4583,9 @@ async fn browsing_data_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_ipc::BrowsingDataCall,
-) -> zephium_ipc::BrowsingDataResponse {
-    use zephium_ipc::{BrowsingDataError, BrowsingDataResponse};
+    call: clerkoranav_ipc::BrowsingDataCall,
+) -> clerkoranav_ipc::BrowsingDataResponse {
+    use clerkoranav_ipc::{BrowsingDataError, BrowsingDataResponse};
     let failed = |error| BrowsingDataResponse::Error { error };
     if !authorize(&caller, CallerPolicy::Main, "browsing_data_call") || shutdown_started(&app) {
         return failed(BrowsingDataError::Unavailable);
@@ -4607,7 +4607,7 @@ async fn browsing_data_call(
     if !shell.dispatch(Command::BrowsingDataCall {
         expected_profile,
         call: Box::new(call),
-        done: zephium_app::BrowsingDataCompletion::new(move |response| {
+        done: clerkoranav_app::BrowsingDataCompletion::new(move |response| {
             let _permit = permit;
             let _ = send.send(response);
         }),
@@ -4621,7 +4621,7 @@ async fn browsing_data_call(
 }
 
 /// Finds `query` in the page in front, stepping forward or back when it
-/// repeats; no query ends the search. Results arrive as `zephium:find`.
+/// repeats; no query ends the search. Results arrive as `clerkoranav:find`.
 #[tauri::command]
 #[specta::specta]
 fn page_find(
@@ -4630,7 +4630,7 @@ fn page_find(
     query: Option<String>,
     forward: bool,
 ) -> bool {
-    use zephium_core::ports::engine::{FindRequest, MAX_FIND_QUERY_BYTES};
+    use clerkoranav_core::ports::engine::{FindRequest, MAX_FIND_QUERY_BYTES};
     if !authorize(&caller, CallerPolicy::Main, "page_find")
         || query
             .as_deref()
@@ -4650,9 +4650,9 @@ async fn bookmark_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_ipc::BookmarkCall,
-) -> zephium_ipc::BookmarkResponse {
-    use zephium_ipc::{BookmarkError, BookmarkResponse};
+    call: clerkoranav_ipc::BookmarkCall,
+) -> clerkoranav_ipc::BookmarkResponse {
+    use clerkoranav_ipc::{BookmarkError, BookmarkResponse};
     let failed = |error| BookmarkResponse::Error { error };
     if !authorize(&caller, CallerPolicy::Main, "bookmark_call") || shutdown_started(&app) {
         return failed(BookmarkError::Unavailable);
@@ -4674,7 +4674,7 @@ async fn bookmark_call(
     if !shell.dispatch(Command::BookmarkCall {
         expected_profile,
         call: Box::new(call),
-        done: zephium_app::BookmarkCompletion::new(move |response| {
+        done: clerkoranav_app::BookmarkCompletion::new(move |response| {
             let _permit = permit;
             let _ = send.send(response);
         }),
@@ -4693,9 +4693,9 @@ async fn time_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_ipc::TimeCall,
-) -> zephium_ipc::TimeResponse {
-    use zephium_ipc::{TimeError, TimeResponse};
+    call: clerkoranav_ipc::TimeCall,
+) -> clerkoranav_ipc::TimeResponse {
+    use clerkoranav_ipc::{TimeError, TimeResponse};
     let failed = |error| TimeResponse::Error { error };
     if !authorize(&caller, CallerPolicy::Main, "time_call") || shutdown_started(&app) {
         return failed(TimeError::Unavailable);
@@ -4717,7 +4717,7 @@ async fn time_call(
     if !shell.dispatch(Command::TimeCall {
         expected_profile,
         call: Box::new(call),
-        done: zephium_app::TimeCompletion::new(move |response| {
+        done: clerkoranav_app::TimeCompletion::new(move |response| {
             let _permit = permit;
             let _ = send.send(response);
         }),
@@ -4736,9 +4736,9 @@ async fn zoom_call(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     expected_profile: String,
-    call: zephium_ipc::ZoomCall,
-) -> zephium_ipc::ZoomResponse {
-    use zephium_ipc::{ZoomError, ZoomResponse};
+    call: clerkoranav_ipc::ZoomCall,
+) -> clerkoranav_ipc::ZoomResponse {
+    use clerkoranav_ipc::{ZoomError, ZoomResponse};
     let failed = |error| ZoomResponse::Error { error };
     if !authorize(&caller, CallerPolicy::Main, "zoom_call") || shutdown_started(&app) {
         return failed(ZoomError::Unavailable);
@@ -4760,7 +4760,7 @@ async fn zoom_call(
     if !shell.dispatch(Command::ZoomCall {
         expected_profile,
         call: Box::new(call),
-        done: zephium_app::ZoomCompletion::new(move |response| {
+        done: clerkoranav_app::ZoomCompletion::new(move |response| {
             let _permit = permit;
             let _ = send.send(response);
         }),
@@ -4779,8 +4779,8 @@ fn focus_control(
     caller: WebviewWindow,
     app: tauri::AppHandle,
     shell: State<'_, Handle>,
-    control: zephium_ipc::FocusControl,
-) -> zephium_ipc::OperationAdmission {
+    control: clerkoranav_ipc::FocusControl,
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "focus_control")
         || shutdown_started(&app)
         || !control.validate()
@@ -4801,7 +4801,7 @@ async fn setting_get(caller: WebviewWindow, key: String) -> Option<String> {
     }
     #[cfg(feature = "work-product")]
     if key == "work.screenshots" {
-        return Some(zephium_app::work_screenshots::enabled().to_string());
+        return Some(clerkoranav_app::work_screenshots::enabled().to_string());
     }
     // A synchronous command runs on the main thread, and the store may be
     // busy for seconds (an import, a deletion); the read waits off it.
@@ -4821,7 +4821,7 @@ fn setting_set(
     shell: State<'_, Handle>,
     key: String,
     value: String,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "setting_set") {
         return rejected_operation();
     }
@@ -4836,7 +4836,7 @@ fn setting_set(
     if SETTING_KEYS.contains(&key.as_str()) && setting_value_allowed(&key, &value) {
         #[cfg(feature = "work-product")]
         if key == "work.screenshots" {
-            let Some(change) = zephium_app::work_screenshots::begin_preference(value == "true")
+            let Some(change) = clerkoranav_app::work_screenshots::begin_preference(value == "true")
             else {
                 return rejected_operation();
             };
@@ -4902,7 +4902,7 @@ fn tab_menu_popup(
     };
     let capture = match context.capture.as_deref() {
         Some(navigation) => match fixed_nonzero_hex(navigation)
-            .map(zephium_core::ports::engine::NavigationPresentationId::from_raw)
+            .map(clerkoranav_core::ports::engine::NavigationPresentationId::from_raw)
         {
             Some(navigation) => Some(navigation),
             None => return false,
@@ -5164,7 +5164,7 @@ fn panel_hide(caller: WebviewWindow, app: tauri::AppHandle) {
 fn panel_ready(
     caller: WebviewWindow,
     overlay: State<'_, overlay::Overlay>,
-) -> Option<zephium_ipc::PanelState> {
+) -> Option<clerkoranav_ipc::PanelState> {
     authorize(&caller, CallerPolicy::Panel, "panel_ready").then(|| {
         #[cfg(any(target_os = "macos", target_os = "windows"))]
         renderer_recovery::ready(&caller);
@@ -5176,7 +5176,7 @@ fn panel_ready(
 fn panel_intent(
     caller: WebviewWindow,
     app: tauri::AppHandle,
-    intent: zephium_ipc::PanelIntent,
+    intent: clerkoranav_ipc::PanelIntent,
 ) -> bool {
     if !authorize(&caller, CallerPolicy::Both, "panel_intent") {
         return false;
@@ -5187,15 +5187,15 @@ fn panel_intent(
 /// instead of the browser.
 const ONBOARDING_PAGE: &str = "onboarding.html";
 
-/// Whether this launch opens onboarding. `ZEPHIUM_ONBOARDING=1 pnpm dev`
+/// Whether this launch opens onboarding. `CLERKORANAV_ONBOARDING=1 pnpm dev`
 /// opens it on an existing profile without recording anything until it is
 /// finished.
 fn onboarding_first(store: &SqliteStore) -> bool {
     #[cfg(debug_assertions)]
-    if std::env::var("ZEPHIUM_ONBOARDING").as_deref() == Ok("1") {
+    if std::env::var("CLERKORANAV_ONBOARDING").as_deref() == Ok("1") {
         return true;
     }
-    zephium_app::onboarding_due(store)
+    clerkoranav_app::onboarding_due(store)
 }
 
 /// Onboarding's commands answer only the onboarding page, and only until it
@@ -5230,7 +5230,7 @@ fn onboarding_finish(caller: WebviewWindow, gate: State<'_, UiStartupGate>) -> b
     // onboarding simply shows once more on the next launch.
     if !APP_STORE
         .get()
-        .is_some_and(|store| zephium_app::finish_onboarding(store.as_ref()))
+        .is_some_and(|store| clerkoranav_app::finish_onboarding(store.as_ref()))
     {
         diagnostic!("onboarding: finishing could not be recorded");
     }
@@ -5313,7 +5313,7 @@ fn launcher_open_accessibility(caller: WebviewWindow) {
 fn panel_layout(
     caller: WebviewWindow,
     overlay: State<'_, overlay::Overlay>,
-    layout: zephium_ipc::PanelLayout,
+    layout: clerkoranav_ipc::PanelLayout,
 ) {
     if authorize(&caller, CallerPolicy::Panel, "panel_layout") {
         overlay.layout(layout);
@@ -5458,7 +5458,7 @@ fn tab_drop(
     id: String,
     x: f64,
     y: f64,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "tab_drop") {
         return rejected_operation();
     }
@@ -5503,7 +5503,7 @@ fn divider_release(
     shell: State<'_, Handle>,
     x: Option<f64>,
     y: Option<f64>,
-) -> zephium_ipc::OperationAdmission {
+) -> clerkoranav_ipc::OperationAdmission {
     if !authorize(&caller, CallerPolicy::Main, "divider_release") {
         return rejected_operation();
     }
@@ -5537,7 +5537,7 @@ fn inner_logical(window: &tauri::WebviewWindow) -> Size {
 
 fn build_command_menu_item(
     handle: &tauri::AppHandle,
-    resolved: &[zephium_core::commands::ResolvedCommand],
+    resolved: &[clerkoranav_core::commands::ResolvedCommand],
     id: &str,
 ) -> tauri::Result<tauri::menu::MenuItem<tauri::Wry>> {
     build_command_menu_item_enabled(handle, resolved, id, true)
@@ -5545,7 +5545,7 @@ fn build_command_menu_item(
 
 fn build_command_menu_item_enabled(
     handle: &tauri::AppHandle,
-    resolved: &[zephium_core::commands::ResolvedCommand],
+    resolved: &[clerkoranav_core::commands::ResolvedCommand],
     id: &str,
     enabled: bool,
 ) -> tauri::Result<tauri::menu::MenuItem<tauri::Wry>> {
@@ -5572,7 +5572,7 @@ fn build_quit_menu_item(
 ) -> tauri::Result<tauri::menu::MenuItem<tauri::Wry>> {
     // Native terminate: bypasses Tauri's ExitRequested path on macOS.
     // An ordinary menu event reaches the existing draft/store shutdown barrier.
-    tauri::menu::MenuItemBuilder::with_id("browser.quit", menu_text::label("Quit Zephium"))
+    tauri::menu::MenuItemBuilder::with_id("browser.quit", menu_text::label("Quit Clerkoranav"))
         .accelerator("CmdOrCtrl+Q")
         .build(handle)
 }
@@ -5590,14 +5590,14 @@ fn build_menu(
 ) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::{Menu, SubmenuBuilder};
 
-    let resolved = zephium_core::commands::resolve(overrides);
+    let resolved = clerkoranav_core::commands::resolve(overrides);
     let item = |id: &str| build_command_menu_item(handle, &resolved, id);
 
     // About is Settings' About page: the system panel cannot open links in a tab.
     let about =
-        tauri::menu::MenuItemBuilder::with_id(help::ABOUT, menu_text::label("About Zephium"))
+        tauri::menu::MenuItemBuilder::with_id(help::ABOUT, menu_text::label("About Clerkoranav"))
             .build(handle)?;
-    let app_menu = SubmenuBuilder::new(handle, menu_text::label("Zephium"))
+    let app_menu = SubmenuBuilder::new(handle, menu_text::label("Clerkoranav"))
         .item(&about)
         .separator()
         .item(&item("browser.settings")?)
@@ -5606,7 +5606,7 @@ fn build_menu(
     let app_menu = app_menu
         .services_with_text(menu_text::label("Services"))
         .separator()
-        .hide_with_text(menu_text::label("Hide Zephium"))
+        .hide_with_text(menu_text::label("Hide Clerkoranav"))
         .hide_others_with_text(menu_text::label("Hide Others"))
         .show_all_with_text(menu_text::label("Show All"))
         .separator();
@@ -5787,7 +5787,7 @@ fn build_add_menu(
 ) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::Menu;
 
-    let resolved = zephium_core::commands::resolve(overrides);
+    let resolved = clerkoranav_core::commands::resolve(overrides);
     let item = |id: &str| build_command_menu_item(handle, &resolved, id);
 
     let new_tab = item(ADD_MENU_COMMAND_IDS[0])?;
@@ -5890,7 +5890,7 @@ fn build_sidebar_menu(
         PredefinedMenuItem,
     };
 
-    let resolved = zephium_core::commands::resolve(overrides);
+    let resolved = clerkoranav_core::commands::resolve(overrides);
     let back = build_command_menu_item(handle, &resolved, SIDEBAR_MENU_COMMAND_IDS[0])?;
     let forward = build_command_menu_item(handle, &resolved, SIDEBAR_MENU_COMMAND_IDS[1])?;
     let reload = build_command_menu_item(handle, &resolved, SIDEBAR_MENU_COMMAND_IDS[2])?;
@@ -5987,7 +5987,7 @@ fn build_chrome_menu(
     can_split: bool,
 ) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::{Menu, PredefinedMenuItem};
-    let resolved = zephium_core::commands::resolve(overrides);
+    let resolved = clerkoranav_core::commands::resolve(overrides);
     let item =
         |id: &str, enabled: bool| build_command_menu_item_enabled(handle, &resolved, id, enabled);
     let new_tab = item("tab.new", true)?;
@@ -6046,7 +6046,7 @@ fn build_tab_menu(
         item(4, "Add to Essentials", context.page)?
     };
     let split = item(6, "Open in Split View", context.can_split)?;
-    let mute = if !zephium_engine::page_mute_supported() {
+    let mute = if !clerkoranav_engine::page_mute_supported() {
         None
     } else if context.muted {
         Some(item(11, "Unmute Tab", true)?)
@@ -6133,7 +6133,7 @@ fn build_tools_menu(
     overrides: &std::collections::HashMap<String, String>,
 ) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::{Menu, PredefinedMenuItem};
-    let resolved = zephium_core::commands::resolve(overrides);
+    let resolved = clerkoranav_core::commands::resolve(overrides);
     let item = |id: &str| build_command_menu_item(handle, &resolved, id);
     let notes = item("tool.notes")?;
     let tasks = item("tool.tasks")?;
@@ -6162,7 +6162,7 @@ fn build_profile_menu(
     overrides: &std::collections::HashMap<String, String>,
 ) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::{Menu, MenuItemBuilder, PredefinedMenuItem};
-    let resolved = zephium_core::commands::resolve(overrides);
+    let resolved = clerkoranav_core::commands::resolve(overrides);
     let item = |id: &str| build_command_menu_item(handle, &resolved, id);
     let profile = MenuItemBuilder::with_id("settings.profiles", menu_text::label("Profile…"))
         .build(handle)?;
@@ -6323,7 +6323,7 @@ fn install_async_runtime() {
 pub fn run() {
     if cfg!(all(unix, not(target_os = "macos"))) {
         diagnostic!(
-            "Zephium isn't available on Linux yet. We're working on it; follow https://zephium.app for news."
+            "Clerkoranav isn't available on Linux yet. We're working on it; follow https://clerkoranav.app for news."
         );
         std::process::exit(1);
     }
@@ -6348,7 +6348,7 @@ pub fn run() {
     };
 
     #[cfg(all(unix, not(target_os = "macos")))]
-    let runtime_security_advisories = match zephium_engine::enforce_runtime_security_floor() {
+    let runtime_security_advisories = match clerkoranav_engine::enforce_runtime_security_floor() {
         Ok(advisory) => advisory,
         Err(error) => {
             // WebKitGTK is dynamically supplied by the OS. Reject known
@@ -6454,9 +6454,9 @@ pub fn run() {
                 #[cfg(target_os = "windows")]
                 updates::restore(app.handle(), &data_dir);
                 #[cfg(feature = "work-product")]
-                zephium_app::work_lead::skills::install_root(data_dir.clone());
+                clerkoranav_app::work_lead::skills::install_root(data_dir.clone());
                 #[cfg(feature = "work-product")]
-                zephium_app::work_files::trash::install_root(data_dir.clone());
+                clerkoranav_app::work_files::trash::install_root(data_dir.clone());
                 #[cfg(unix)]
                 {
                     use std::os::unix::fs::PermissionsExt;
@@ -6472,7 +6472,7 @@ pub fn run() {
                     // constructing WebView2 state merely to initialize logs.
                     platform::imp::redirect_stderr(&data_dir);
                     diagnostics::install(data_dir.clone());
-                    diagnostic!("zephium {} starting", env!("CARGO_PKG_VERSION"));
+                    diagnostic!("clerkoranav {} starting", env!("CARGO_PKG_VERSION"));
                 }
                 #[cfg(target_os = "macos")]
                 {
@@ -6481,7 +6481,7 @@ pub fn run() {
                     let logs = app.path().app_log_dir()?;
                     platform::imp::redirect_stderr(&logs);
                     diagnostics::install(logs);
-                    diagnostic!("zephium {} starting", env!("CARGO_PKG_VERSION"));
+                    diagnostic!("clerkoranav {} starting", env!("CARGO_PKG_VERSION"));
                 }
 
                 // Storage is the first fallible subsystem admitted after the
@@ -6494,7 +6494,7 @@ pub fn run() {
                     let session = qa_session.as_deref();
                     #[cfg(not(feature = "webext-qa"))]
                     let session = None;
-                    let work_storage = zephium_store::WindowsWorkStorage::for_application(
+                    let work_storage = clerkoranav_store::WindowsWorkStorage::for_application(
                         &app.config().identifier,
                         session,
                     )?;
@@ -6502,14 +6502,14 @@ pub fn run() {
                 };
                 #[cfg(not(all(target_os = "windows", feature = "work-product")))]
                 let store = Arc::new(SqliteStore::open(&data_dir)?);
-                app.manage(media::MediaBlobs(zephium_store::MediaStore::new(
+                app.manage(media::MediaBlobs(clerkoranav_store::MediaStore::new(
                     data_dir.join("media"),
                 )));
                 #[cfg(feature = "work-product")]
-                zephium_app::work_connections::store::install(&data_dir);
+                clerkoranav_app::work_connections::store::install(&data_dir);
                 #[cfg(feature = "work-product")]
                 app.manage(work_product::WorkFrames(Arc::new(
-                    zephium_store::WorkFrameStore::new(data_dir.join("work-frames")),
+                    clerkoranav_store::WorkFrameStore::new(data_dir.join("work-frames")),
                 )));
                 let startup_store = app.try_state::<StartupStore>().ok_or_else(|| {
                     std::io::Error::other("startup storage cleanup owner is unavailable")
@@ -6528,7 +6528,7 @@ pub fn run() {
                     std::io::Error::other("process-global application store is already installed")
                 })?;
                 for (key, value) in
-                    zephium_core::preferences::migrations(|key| store.app_setting(key))
+                    clerkoranav_core::preferences::migrations(|key| store.app_setting(key))
                 {
                     let _ = store.set_app_setting(key.into(), value);
                 }
@@ -6579,7 +6579,7 @@ pub fn run() {
                 .incognito(true)
                 .devtools(cfg!(debug_assertions))
                 .general_autofill_enabled(false)
-                .initialization_script_for_all_frames(zephium_engine::PAGE_PRINT_DENY_SCRIPT);
+                .initialization_script_for_all_frames(clerkoranav_engine::PAGE_PRINT_DENY_SCRIPT);
             #[cfg(feature = "work-development-traces")]
             let main_builder = main_builder.initialization_script(startup_styles::SCRIPT);
             #[cfg(target_os = "windows")]
@@ -6660,7 +6660,7 @@ pub fn run() {
             let startup_watchdog_gate = ui_startup_gate.clone();
             let startup_watchdog_app = app.handle().clone();
             std::thread::Builder::new()
-                .name("zephium-ui-startup-watchdog".into())
+                .name("clerkoranav-ui-startup-watchdog".into())
                 .spawn(move || {
                     std::thread::sleep(UI_INITIALIZATION_TIMEOUT);
                     if startup_watchdog_gate.is_visible() {
@@ -6691,9 +6691,9 @@ pub fn run() {
             // the engine exists, every privileged notification enters its
             // process-global dedupe gate and the shell can reconcile the bit
             // even if its command queue was not installed yet.
-            let slot: Arc<OnceLock<zephium_app::CallbackHandle>> = Arc::new(OnceLock::new());
+            let slot: Arc<OnceLock<clerkoranav_app::CallbackHandle>> = Arc::new(OnceLock::new());
             #[cfg(target_os = "windows")]
-            let runtime_engine_slot: Arc<OnceLock<Arc<zephium_engine::WebviewEngine>>> =
+            let runtime_engine_slot: Arc<OnceLock<Arc<clerkoranav_engine::WebviewEngine>>> =
                 Arc::new(OnceLock::new());
             #[cfg(target_os = "windows")]
             let pending_runtime_update = Arc::new(AtomicBool::new(false));
@@ -6740,7 +6740,7 @@ pub fn run() {
             let sink_slot = slot.clone();
             let sink_app = handle.clone();
             let terminal_failure_app = handle.clone();
-            let engine = Arc::new(zephium_engine::install(
+            let engine = Arc::new(clerkoranav_engine::install(
                 #[cfg(any(target_os = "macos", target_os = "windows"))]
                 parent,
                 dispatch.clone(),
@@ -6762,12 +6762,12 @@ pub fn run() {
                 ),
                 move |event| {
                     #[cfg(all(feature = "macos-work-retained-controller-probe", target_os = "macos"))]
-                    if zephium_work_composition::retained_qualification::retained_controller_policy_event(&event) { return; }
+                    if clerkoranav_work_composition::retained_qualification::retained_controller_policy_event(&event) { return; }
                     #[cfg(all(feature = "macos-work-resource-probe", target_os = "macos"))]
-                    if zephium_engine::work_resource_policy_event(&event) { return; }
+                    if clerkoranav_engine::work_resource_policy_event(&event) { return; }
                     #[cfg(all(feature = "macos-work-rendering-probe", target_os = "macos"))]
-                    if zephium_engine::foreground_rendering_policy_event(&event) { return; }
-                    if let zephium_core::ports::engine::EngineEvent::ShortcutPressed {
+                    if clerkoranav_engine::foreground_rendering_policy_event(&event) { return; }
+                    if let clerkoranav_core::ports::engine::EngineEvent::ShortcutPressed {
                         command,
                         ..
                     } = &event
@@ -6790,7 +6790,7 @@ pub fn run() {
             let downloads_app = handle.clone();
             if !engine.initialize_downloads(store.clone(), move |profile| {
                 let event = DownloadsChanged { profile: profile.to_string() };
-                emit_to_privileged(&downloads_app, MAIN_LABEL, "zephium:downloads-changed", &event);
+                emit_to_privileged(&downloads_app, MAIN_LABEL, "clerkoranav:downloads-changed", &event);
             }) { return Err(std::io::Error::other("download service initialization was not admitted").into()); }
             let startup_engine = app.try_state::<StartupEngine>().ok_or_else(|| {
                 std::io::Error::other("startup engine cleanup owner is unavailable")
@@ -6826,7 +6826,7 @@ pub fn run() {
             let _ = std::thread::Builder::new()
                 .name("webkit-private-api".into())
                 .spawn(|| {
-                    let missing = zephium_engine::missing_private_webkit_api();
+                    let missing = clerkoranav_engine::missing_private_webkit_api();
                     if missing.is_empty() {
                         write_diagnostic(format_args!("webkit: private api present"));
                     } else {
@@ -6853,7 +6853,7 @@ pub fn run() {
             let focused_shortcut_presses = platform::imp::FocusedShortcutPresses::default();
             #[cfg(target_os = "linux")]
             let linux_launcher_shortcut = {
-                let accelerator = zephium_core::commands::resolve(&keymap)
+                let accelerator = clerkoranav_core::commands::resolve(&keymap)
                     .iter()
                     .find(|command| command.id == linux_shortcut::LAUNCHER_COMMAND_ID)
                     .and_then(|command| command.accelerator.clone());
@@ -6894,12 +6894,12 @@ pub fn run() {
             let disposition_ledger = operation_ledger.clone();
             let emit: EmitFn = Box::new(move |projection| match projection {
                 Projection::WorkEnvironmentChanged(change) => emit_to_privileged(
-                    &emit_handle, MAIN_LABEL, "zephium:work-environment-changed", &change,
+                    &emit_handle, MAIN_LABEL, "clerkoranav:work-environment-changed", &change,
                 ),
                 Projection::WorkChanged(change) => emit_to_privileged(
                     &emit_handle,
                     MAIN_LABEL,
-                    "zephium:work-changed",
+                    "clerkoranav:work-changed",
                     &change,
                 ),
                 Projection::PanelOwner(owner) => overlay::update_context(&emit_handle, &owner),
@@ -6915,8 +6915,8 @@ pub fn run() {
                 Projection::Favicons(favicons) => emit_to_privileged(
                     &emit_handle,
                     match favicons.surface {
-                        zephium_ipc::IconSurface::Chrome => MAIN_LABEL,
-                        zephium_ipc::IconSurface::Panel => overlay::PANEL_LABEL,
+                        clerkoranav_ipc::IconSurface::Chrome => MAIN_LABEL,
+                        clerkoranav_ipc::IconSurface::Panel => overlay::PANEL_LABEL,
                     },
                     EVENT_FAVICONS,
                     &favicons,
@@ -6985,7 +6985,7 @@ pub fn run() {
                     }
                     emit_ui_command(&emit_handle, &id);
                 }
-                Projection::OpenNote { profile, id } => emit_to_privileged(&emit_handle, MAIN_LABEL, "zephium:note-open-requested", &NoteOpenRequested { profile, id }),
+                Projection::OpenNote { profile, id } => emit_to_privileged(&emit_handle, MAIN_LABEL, "clerkoranav:note-open-requested", &NoteOpenRequested { profile, id }),
                 Projection::Search(results) => {
                     emit_to_privileged(&emit_handle, if results.context.as_ref().is_some_and(|context| context.session_id.starts_with("newtab:")) { MAIN_LABEL } else { overlay::PANEL_LABEL }, EVENT_SEARCH, &results)
                 }
@@ -7021,7 +7021,7 @@ pub fn run() {
                 }
                 Projection::Profiles(view) => {
                     private_window::follow(&emit_handle, &view);
-                    emit_to_privileged(&emit_handle, MAIN_LABEL, "zephium:profiles", &view)
+                    emit_to_privileged(&emit_handle, MAIN_LABEL, "clerkoranav:profiles", &view)
                 }
                 Projection::RecentlyClosed(tabs) => recently_closed::follow(&emit_handle, &tabs),
                 Projection::MediaPlayer(player) => {
@@ -7033,9 +7033,9 @@ pub fn run() {
             let chrome: SharedChrome = platform::imp::make_chrome(&window, dispatch.clone());
             // Official source candidates must pass the same native compiler
             // as profile policies before becoming the durable current lists.
-            let native_validation:zephium_blocker_service::NativeRuleValidator={
+            let native_validation:clerkoranav_blocker_service::NativeRuleValidator={
                 let engine=engine.clone();
-                Arc::new(move |rules,done|zephium_core::ports::engine::Engine::validate_content_rules(engine.as_ref(),rules,done))
+                Arc::new(move |rules,done|clerkoranav_core::ports::engine::Engine::validate_content_rules(engine.as_ref(),rules,done))
             };
             let blocker = blocker_service::start_with_updates(&data_dir,native_validation).map_err(|error| {
                 std::io::Error::other(format!(
@@ -7068,8 +7068,8 @@ pub fn run() {
                 // has kept the saved data as it was.
                 if matches!(
                     failure,
-                    zephium_app::ShellTerminalFailure::SessionUnavailable
-                        | zephium_app::ShellTerminalFailure::SessionFromNewerVersion
+                    clerkoranav_app::ShellTerminalFailure::SessionUnavailable
+                        | clerkoranav_app::ShellTerminalFailure::SessionFromNewerVersion
                 ) {
                     let app = terminal_failure_app.clone();
                     let shutdown = terminal_failure_shutdown.clone();
@@ -7078,7 +7078,7 @@ pub fn run() {
                         startup_alert::show_blocking(
                             if matches!(
                                 failure,
-                                zephium_app::ShellTerminalFailure::SessionFromNewerVersion
+                                clerkoranav_app::ShellTerminalFailure::SessionFromNewerVersion
                             ) {
                                 startup_alert::StartupProblem::NewerProfile
                             } else {
@@ -7098,7 +7098,7 @@ pub fn run() {
                     failure,
                 )
             });
-            let shell = match zephium_app::spawn_suspended(
+            let shell = match clerkoranav_app::spawn_suspended(
                 engine.clone(),
                 store.clone(),
                 blocker.clone(),
@@ -7326,7 +7326,7 @@ pub fn run() {
                             "y": logical.y,
                         })) {
                             let _ = resize_window.eval(format!(
-                                "window.dispatchEvent(new CustomEvent('zephium:work-paths-dropped',{{detail:{detail}}}))"
+                                "window.dispatchEvent(new CustomEvent('clerkoranav:work-paths-dropped',{{detail:{detail}}}))"
                             ));
                         }
                     }
@@ -7379,11 +7379,11 @@ pub fn run() {
                         .map_err(|error| std::io::Error::other(error.to_string()))?,
                 ),
             )
-            .title("Zephium")
+            .title("Clerkoranav")
             .incognito(true)
             .devtools(cfg!(debug_assertions))
             .general_autofill_enabled(false)
-            .initialization_script_for_all_frames(zephium_engine::PAGE_PRINT_DENY_SCRIPT);
+            .initialization_script_for_all_frames(clerkoranav_engine::PAGE_PRINT_DENY_SCRIPT);
             #[cfg(target_os = "windows")]
             let panel_builder = panel_builder
                 .data_directory(privileged_runtime.panel.clone())
@@ -7572,7 +7572,7 @@ pub fn run() {
             }
             window.navigate(app_url)?;
             #[cfg(all(unix, not(target_os = "macos")))]
-            if std::env::var("ZEPHIUM_NATIVE_STARTUP_PROBE").as_deref() == Ok("1") {
+            if std::env::var("CLERKORANAV_NATIVE_STARTUP_PROBE").as_deref() == Ok("1") {
                 // CI accepts this marker only after both privileged WebViews
                 // exist, their deny-by-default GTK policy/composition has
                 // completed, and both trusted navigations were admitted.
@@ -7587,7 +7587,7 @@ pub fn run() {
         })
         .build(context)
         .unwrap_or_else(|error| {
-            diagnostic!("startup: failed to build Zephium: {error}");
+            diagnostic!("startup: failed to build Clerkoranav: {error}");
             #[cfg(not(target_os = "linux"))]
             {
                 let error = error.to_string();
@@ -7643,7 +7643,7 @@ mod frame_sources;
 mod tests {
 
     use tauri::Url;
-    use zephium_ipc::{
+    use clerkoranav_ipc::{
         OperationDisposition, OperationOutcome, OperationReason, OperationStatus, SearchAction,
     };
 
@@ -7690,9 +7690,9 @@ mod tests {
             .expect("menu builder");
         assert!(!menu.contains("\"Work\""), "the menu bar has no Work menu");
         assert!(menu.contains("for id in WORK_PANE_MENU_COMMAND_IDS"));
-        let pane: Vec<_> = zephium_core::commands::REGISTRY
+        let pane: Vec<_> = clerkoranav_core::commands::REGISTRY
             .iter()
-            .filter(|command| command.group == zephium_core::commands::Group::Work)
+            .filter(|command| command.group == clerkoranav_core::commands::Group::Work)
             .map(|command| command.id)
             .collect();
         assert_eq!(pane, super::WORK_PANE_MENU_COMMAND_IDS);
@@ -7742,12 +7742,12 @@ mod tests {
             "../frame/src/shared/ipc/work-constants.ts",
             format!(
                 "// Generated by export_typescript_bindings. Do not edit.\nexport const WORK_PLACEMENT_PIN = {} as const;\n",
-                zephium_core::work::environment::WORK_PLACEMENT_PIN
+                clerkoranav_core::work::environment::WORK_PLACEMENT_PIN
             ),
         ).expect("export Work constants");
         std::fs::write(
             "../frame/src/shared/ipc/theme-presets.json",
-            zephium_core::theme::presets_json(),
+            clerkoranav_core::theme::presets_json(),
         )
         .expect("export theme presets");
     }
@@ -7789,7 +7789,7 @@ mod tests {
             .expect("a visible logical button rectangle is accepted");
         assert_eq!(
             valid.rect(),
-            zephium_core::geometry::Rect::new(110.5, 8.0, 28.0, 28.0)
+            clerkoranav_core::geometry::Rect::new(110.5, 8.0, 28.0, 28.0)
         );
         for invalid in [
             super::extension_popup_anchor_in_bounds(-1.0, 8.0, 28.0, 28.0, 240.0, 800.0),
@@ -7807,7 +7807,7 @@ mod tests {
         assert_eq!(super::ADD_MENU_COMMAND_IDS, ["tab.new", "split.choose"]);
         for id in super::ADD_MENU_COMMAND_IDS {
             assert!(
-                zephium_core::commands::get(id).is_some(),
+                clerkoranav_core::commands::get(id).is_some(),
                 "native add-menu command is not registered: {id}"
             );
         }
@@ -7861,7 +7861,7 @@ mod tests {
         // with the registry ids the launcher and the keymap may run directly.
         for id in super::TAB_MENU_ACTION_IDS {
             assert!(
-                zephium_core::commands::get(id).is_none(),
+                clerkoranav_core::commands::get(id).is_none(),
                 "tab-menu action shadows a registered command: {id}"
             );
         }
@@ -7872,8 +7872,8 @@ mod tests {
         let target = super::TabMenuTarget::default();
         assert_eq!(target.take(), None);
 
-        let id = zephium_core::ids::ItemId::generate();
-        let document = zephium_core::ports::engine::NavigationPresentationId::from_raw(7);
+        let id = clerkoranav_core::ids::ItemId::generate();
+        let document = clerkoranav_core::ports::engine::NavigationPresentationId::from_raw(7);
         assert!(target.arm(id, Some(document)));
         assert_eq!(target.take(), Some((id, Some(document))));
         // A duplicated or delayed menu event cannot replay against a stale tab.
@@ -7902,7 +7902,7 @@ mod tests {
 
     #[test]
     fn the_launcher_may_only_run_registered_commands() {
-        use zephium_ipc::SearchAction;
+        use clerkoranav_ipc::SearchAction;
 
         assert!(super::search_action_in_bounds(&SearchAction::RunCommand {
             id: "tab.new".into(),
@@ -8036,14 +8036,14 @@ mod tests {
         // it presentationally; unmounting it would conceal page content for as
         // long as the sidebar stays compact.
         assert!(address.contains("class:sr-only={compact}"));
-        assert_eq!(address.matches("data-zephium-address").count(), 1);
+        assert_eq!(address.matches("data-clerkoranav-address").count(), 1);
 
         for (name, source) in [("tab rail", rail), ("essentials rail", essentials)] {
             for sentinel in [
-                "data-zephium-tab-id",
-                "data-zephium-tab-url",
-                "data-zephium-projection-revision",
-                "data-zephium-tab-label",
+                "data-clerkoranav-tab-id",
+                "data-clerkoranav-tab-url",
+                "data-clerkoranav-projection-revision",
+                "data-clerkoranav-tab-label",
             ] {
                 assert_eq!(
                     source.matches(sentinel).count(),
@@ -8052,7 +8052,7 @@ mod tests {
                 );
             }
             let label = source
-                .split("<span data-zephium-tab-label")
+                .split("<span data-clerkoranav-tab-label")
                 .nth(1)
                 .and_then(|rest| rest.split("</span>").next())
                 .expect("bounded exact title sentinel");
@@ -8086,7 +8086,7 @@ mod tests {
         );
         for id in super::SIDEBAR_MENU_COMMAND_IDS {
             assert!(
-                zephium_core::commands::get(id).is_some(),
+                clerkoranav_core::commands::get(id).is_some(),
                 "collapsed sidebar menu references an unregistered command: {id}"
             );
         }
@@ -8117,7 +8117,7 @@ mod tests {
             .map(|entry| entry.trim().trim_matches('"'))
             .filter(|entry| !entry.is_empty())
             .collect();
-        assert_eq!(frame, zephium_core::preferences::LANGUAGES[1..]);
+        assert_eq!(frame, clerkoranav_core::preferences::LANGUAGES[1..]);
     }
 
     #[test]
@@ -8195,7 +8195,7 @@ mod tests {
             super::shutdown_receive_outcome(
                 receiver.recv_timeout(std::time::Duration::from_millis(1)),
             ),
-            zephium_app::ShutdownOutcome::Unclean
+            clerkoranav_app::ShutdownOutcome::Unclean
         );
     }
 
@@ -8206,22 +8206,22 @@ mod tests {
             super::shutdown_receive_outcome(
                 receiver.recv_timeout(std::time::Duration::from_millis(1)),
             ),
-            zephium_app::ShutdownOutcome::Unclean
+            clerkoranav_app::ShutdownOutcome::Unclean
         );
     }
 
     #[test]
     fn every_unproven_desktop_shutdown_is_a_terminal_failure() {
         assert_eq!(
-            super::shutdown_exit_code(zephium_app::ShutdownOutcome::Clean),
+            super::shutdown_exit_code(clerkoranav_app::ShutdownOutcome::Clean),
             0
         );
         assert_eq!(
-            super::shutdown_exit_code(zephium_app::ShutdownOutcome::RetryableFailure),
+            super::shutdown_exit_code(clerkoranav_app::ShutdownOutcome::RetryableFailure),
             1
         );
         assert_eq!(
-            super::shutdown_exit_code(zephium_app::ShutdownOutcome::Unclean),
+            super::shutdown_exit_code(clerkoranav_app::ShutdownOutcome::Unclean),
             1
         );
     }
@@ -8229,13 +8229,13 @@ mod tests {
     #[test]
     fn startup_failure_is_sticky_even_after_clean_teardown() {
         assert_eq!(
-            super::coordinated_exit_code(zephium_app::ShutdownOutcome::Clean, false),
+            super::coordinated_exit_code(clerkoranav_app::ShutdownOutcome::Clean, false),
             0
         );
         for outcome in [
-            zephium_app::ShutdownOutcome::Clean,
-            zephium_app::ShutdownOutcome::RetryableFailure,
-            zephium_app::ShutdownOutcome::Unclean,
+            clerkoranav_app::ShutdownOutcome::Clean,
+            clerkoranav_app::ShutdownOutcome::RetryableFailure,
+            clerkoranav_app::ShutdownOutcome::Unclean,
         ] {
             assert_eq!(super::coordinated_exit_code(outcome, true), 1);
         }
@@ -8311,11 +8311,11 @@ mod tests {
         let owned = owner.take().expect("pre-shell blocker owner");
         assert!(std::sync::Arc::ptr_eq(&owned, &blocker));
         assert_eq!(
-            zephium_core::ports::blocker::BlockerCompiler::shutdown_until(
+            clerkoranav_core::ports::blocker::BlockerCompiler::shutdown_until(
                 owned.as_ref(),
                 std::time::Instant::now() + std::time::Duration::from_secs(2),
             ),
-            zephium_core::ports::blocker::BlockerShutdownOutcome::Clean
+            clerkoranav_core::ports::blocker::BlockerShutdownOutcome::Clean
         );
     }
 
@@ -8373,16 +8373,16 @@ mod tests {
             .find("window.dispatchEvent(new CustomEvent")
             .expect("exact projection dispatch");
         let row = barrier
-            .find("[data-zephium-tab-id]")
+            .find("[data-clerkoranav-tab-id]")
             .expect("exact tab row verification");
         let title = barrier
-            .find("[data-zephium-tab-label]")
+            .find("[data-clerkoranav-tab-label]")
             .expect("visible title verification");
         let address = barrier
-            .find("[data-zephium-address]")
+            .find("[data-clerkoranav-address]")
             .expect("active address verification");
         let new_tab = barrier
-            .find("[data-zephium-new-tab]")
+            .find("[data-clerkoranav-new-tab]")
             .expect("real New Tab removal verification");
         let layout = barrier
             .find("getBoundingClientRect")
@@ -8390,7 +8390,7 @@ mod tests {
         assert!(dispatch < row && row < title && title < address && address < new_tab);
         assert!(new_tab < layout);
         assert!(barrier.contains("tab.projection_revision"));
-        assert!(barrier.contains("zephium-presentation-v1:"));
+        assert!(barrier.contains("clerkoranav-presentation-v1:"));
         assert!(barrier.contains("eval_with_callback"));
     }
 
@@ -8410,23 +8410,23 @@ mod tests {
             .expect("synchronous initial mount flush");
         assert!(mount < initial_flush);
 
-        assert_eq!(shell.matches("data-zephium-active-tab").count(), 1);
-        assert!(shell.contains(r#"data-zephium-active-tab={tabs.activeId() ?? ""}"#));
-        assert_eq!(shell.matches("data-zephium-new-tab").count(), 1);
+        assert_eq!(shell.matches("data-clerkoranav-active-tab").count(), 1);
+        assert!(shell.contains(r#"data-clerkoranav-active-tab={tabs.activeId() ?? ""}"#));
+        assert_eq!(shell.matches("data-clerkoranav-new-tab").count(), 1);
         // The focus cover, when there is one, stands in the same chain ahead
         // of New Tab, so the two never render together.
         assert!(shell.contains("{:else if newTabShown}"));
         assert!(shell
             .contains(r#"if (!tab || tab.url || (tab.content ?? "web") !== "web") return false;"#));
-        assert!(shell.contains("data-zephium-surface="));
+        assert!(shell.contains("data-clerkoranav-surface="));
         assert!(!shell.contains("transition:"));
         assert!(!shell.contains("out:"));
 
         for sentinel in [
-            "data-zephium-tab-id",
-            "data-zephium-tab-url",
-            "data-zephium-projection-revision",
-            "data-zephium-tab-label",
+            "data-clerkoranav-tab-id",
+            "data-clerkoranav-tab-url",
+            "data-clerkoranav-projection-revision",
+            "data-clerkoranav-tab-label",
         ] {
             assert_eq!(
                 row.matches(sentinel).count(),
@@ -8434,17 +8434,17 @@ mod tests {
                 "tab row must own exactly one {sentinel} binding"
             );
         }
-        assert!(row.contains("data-zephium-tab-id={tab.id}"));
-        assert!(row.contains(r#"data-zephium-tab-url={tab.url ?? ""}"#));
-        assert!(row.contains("data-zephium-projection-revision={tab.projection_revision}"));
+        assert!(row.contains("data-clerkoranav-tab-id={tab.id}"));
+        assert!(row.contains(r#"data-clerkoranav-tab-url={tab.url ?? ""}"#));
+        assert!(row.contains("data-clerkoranav-projection-revision={tab.projection_revision}"));
         assert!(list.contains("{#each displayUnits as unit, index (unit.key)}"));
         assert!(list.contains("<SplitGroupRow"));
         assert!(split_group.contains("<TabRow"));
         for sentinel in [
-            "data-zephium-tab-id",
-            "data-zephium-tab-url",
-            "data-zephium-projection-revision",
-            "data-zephium-tab-label",
+            "data-clerkoranav-tab-id",
+            "data-clerkoranav-tab-url",
+            "data-clerkoranav-projection-revision",
+            "data-clerkoranav-tab-label",
         ] {
             assert!(
                 !split_group.contains(sentinel),
@@ -8452,7 +8452,7 @@ mod tests {
             );
         }
         let label = row
-            .split("<span data-zephium-tab-label")
+            .split("<span data-clerkoranav-tab-label")
             .nth(1)
             .and_then(|source| source.split("</span>").next())
             .expect("bounded exact title sentinel");
@@ -8467,7 +8467,7 @@ mod tests {
             .nth(1)
             .and_then(|source| source.split("/>").next())
             .expect("bounded address input");
-        assert!(address_input.contains("data-zephium-address"));
+        assert!(address_input.contains("data-clerkoranav-address"));
         assert!(address_input.contains("{value}"));
         assert!(address_input.contains("oninput={handleInput}"));
         assert!(!address_input.contains("bind:value"));
@@ -8560,7 +8560,7 @@ mod tests {
             .expect("browser navigation");
         assert!(hidden < navigated);
         assert!(hand_over.contains("self.serves_onboarding(window)"));
-        assert!(hand_over.contains("zephium-handover-watchdog"));
+        assert!(hand_over.contains("clerkoranav-handover-watchdog"));
 
         // Shown again only through the gate, once the browser has loaded and
         // acknowledged initialization.
@@ -8665,7 +8665,7 @@ mod tests {
             .nth(1)
             .and_then(|body| body.split("pub(crate) fn shutdown").next())
             .expect("bounded post-map Wayland startup");
-        assert!(portal_start.contains("zephium-wayland-shortcut"));
+        assert!(portal_start.contains("clerkoranav-wayland-shortcut"));
     }
 
     #[test]
@@ -8677,7 +8677,7 @@ mod tests {
             config
                 .get("productName")
                 .and_then(serde_json::Value::as_str),
-            Some("app.zephium")
+            Some("app.clerkoranav")
         );
         for pointer in [
             "/bundle/linux/deb/desktopTemplate",
@@ -8685,13 +8685,13 @@ mod tests {
         ] {
             assert_eq!(
                 config.pointer(pointer).and_then(serde_json::Value::as_str),
-                Some("linux/zephium.desktop.hbs")
+                Some("linux/clerkoranav.desktop.hbs")
             );
         }
-        let template = include_str!("../linux/zephium.desktop.hbs");
+        let template = include_str!("../linux/clerkoranav.desktop.hbs");
         for exact in [
-            "Name=Zephium",
-            "StartupWMClass=app.zephium",
+            "Name=Clerkoranav",
+            "StartupWMClass=app.clerkoranav",
             "Exec={{exec}} %U",
             "Icon={{icon}}",
         ] {
@@ -8765,7 +8765,7 @@ mod tests {
         assert!(parent_handle - parent_gate < 100);
 
         let engine_install = setup
-            .find("let engine = Arc::new(zephium_engine::install")
+            .find("let engine = Arc::new(clerkoranav_engine::install")
             .expect("native engine installation");
         let startup_engine_owner = setup
             .find("if !startup_engine.install(engine.clone())")
@@ -8792,7 +8792,7 @@ mod tests {
             .find("let shell_terminal_failure: ShellTerminalFailureCallback")
             .expect("terminal Shell failure callback");
         let shell_spawn = setup
-            .find("let shell = match zephium_app::spawn_suspended(")
+            .find("let shell = match clerkoranav_app::spawn_suspended(")
             .expect("suspended shell actor construction");
         let blocker_transfer = setup
             .find("if !startup_blocker.transfer_to(&blocker)")
@@ -9151,7 +9151,7 @@ mod tests {
         let source = include_str!("lib.rs");
         let all_frames_call = [
             ".initialization_script_for_all_frames(",
-            "zephium_engine::PAGE_PRINT_DENY_SCRIPT)",
+            "clerkoranav_engine::PAGE_PRINT_DENY_SCRIPT)",
         ]
         .concat();
         assert_eq!(source.matches(&all_frames_call).count(), 2);
@@ -9302,13 +9302,13 @@ mod tests {
         assert!(plist.contains("<key>NSCameraUsageDescription</key>"));
         assert!(plist.contains("<key>NSMicrophoneUsageDescription</key>"));
         assert!(
-            plist.contains("Zephium uses the camera only when you allow a website to access it.")
+            plist.contains("Clerkoranav uses the camera only when you allow a website to access it.")
         );
         assert!(plist.contains(
-            "Zephium uses the microphone while you dictate in Work, and for a website only when you allow it."
+            "Clerkoranav uses the microphone while you dictate in Work, and for a website only when you allow it."
         ));
         assert!(plist.contains("<key>NSSpeechRecognitionUsageDescription</key>"));
-        assert!(plist.contains("Zephium turns what you dictate in Work into text on this Mac."));
+        assert!(plist.contains("Clerkoranav turns what you dictate in Work into text on this Mac."));
         for key in [
             "NSLocationUsageDescription",
             "NSLocationWhenInUseUsageDescription",
@@ -9358,7 +9358,7 @@ mod tests {
         assert_eq!(directive("style-src"), "'self' 'unsafe-inline'");
         assert_eq!(
             directive("img-src"),
-            "'self' data: zephium-media: http://zephium-media.localhost"
+            "'self' data: clerkoranav-media: http://clerkoranav-media.localhost"
         );
         assert_eq!(directive("font-src"), "'self' data:");
         // Same-origin workers only: the diagram layout engine runs off the page thread.
@@ -9557,7 +9557,7 @@ mod tests {
     #[test]
     fn work_pane_inputs_are_finite_positive_and_trusted() {
         let rect = |x, y, width, height| {
-            super::work_pane_rect(zephium_ipc::WorkPaneRect {
+            super::work_pane_rect(clerkoranav_ipc::WorkPaneRect {
                 x,
                 y,
                 width,
@@ -9566,7 +9566,7 @@ mod tests {
         };
         assert_eq!(
             rect(10.0, 20.0, 640.0, 480.0),
-            Some(zephium_core::geometry::Rect::new(10.0, 20.0, 640.0, 480.0))
+            Some(clerkoranav_core::geometry::Rect::new(10.0, 20.0, 640.0, 480.0))
         );
         assert_eq!(rect(-5.0, 20.0, 640.0, 480.0).map(|r| r.x), Some(-5.0));
         assert!(rect(10.0, 20.0, 0.0, 480.0).is_none());

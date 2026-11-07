@@ -4,7 +4,7 @@ use std::sync::Mutex;
 
 use tauri::menu::{IsMenuItem, MenuItemBuilder, Submenu, SubmenuBuilder};
 use tauri::AppHandle;
-use zephium_ipc::ClosedTabView;
+use clerkoranav_ipc::ClosedTabView;
 
 use crate::menu_text;
 

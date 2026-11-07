@@ -5,8 +5,8 @@ use std::sync::Mutex;
 
 use tauri::menu::{CheckMenuItem, CheckMenuItemBuilder, IsMenuItem};
 use tauri::AppHandle;
-use zephium_core::commands::ResolvedCommand;
-use zephium_ipc::ProfilesView;
+use clerkoranav_core::commands::ResolvedCommand;
+use clerkoranav_ipc::ProfilesView;
 
 use crate::menu_text;
 

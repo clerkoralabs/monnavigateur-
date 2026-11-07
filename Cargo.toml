@@ -15,32 +15,32 @@ version = "0.1.0"
 edition = "2021"
 license = "MPL-2.0"
 authors = ["crynta"]
-repository = "https://github.com/zephium/zephium"
+repository = "https://github.com/clerkoranav/clerkoranav"
 
 [workspace.dependencies]
-zephium-agentic = { path = "crates/zephium-agentic", version = "=0.1.0" }
-zephium-decision = { path = "crates/zephium-decision", version = "=0.1.0" }
-zephium-agent-model-catalog = { path = "crates/zephium-agent-model-catalog", version = "=0.1.0" }
-zephium-agent-runtime = { path = "crates/zephium-agent-runtime", version = "=0.1.0" }
-zephium-agent-provider-transport = { path = "crates/zephium-agent-provider-transport", version = "=0.1.0" }
-zephium-agent-controller = { path = "crates/zephium-agent-controller", version = "=0.1.0" }
-zephium-blocker = { path = "crates/zephium-blocker", version = "=0.1.0", default-features = false }
-zephium-blocker-service = { path = "crates/zephium-blocker-service", version = "=0.1.0", default-features = false }
-zephium-blocker-update = { path = "crates/zephium-blocker-update", version = "=0.1.0", default-features = false }
-zephium-account = { path = "crates/zephium-account", version = "=0.1.0" }
-zephium-core = { path = "crates/zephium-core", version = "=0.1.0" }
-zephium-credentials = { path = "crates/zephium-credentials", version = "=0.1.0" }
-zephium-ipc = { path = "crates/zephium-ipc", version = "=0.1.0" }
-zephium-engine = { path = "crates/zephium-engine", version = "=0.1.0" }
-zephium-notes = { path = "crates/zephium-notes", version = "=0.1.0" }
-zephium-import = { path = "crates/zephium-import", version = "=0.1.0" }
-zephium-private-fs = { path = "crates/zephium-private-fs", version = "=0.1.0" }
-zephium-store = { path = "crates/zephium-store", version = "=0.1.0" }
-zephium-voice = { path = "crates/zephium-voice", version = "=0.1.0" }
-zephium-update-transport = { path = "crates/zephium-update-transport", version = "=0.1.0", default-features = false }
-zephium-app = { path = "crates/zephium-app", version = "=0.1.0" }
-zephium-work-composition = { path = "crates/zephium-work-composition", version = "=0.1.0" }
-zephium-page-assist = { path = "crates/zephium-page-assist", version = "=0.1.0" }
+clerkoranav-agentic = { path = "crates/clerkoranav-agentic", version = "=0.1.0" }
+clerkoranav-decision = { path = "crates/clerkoranav-decision", version = "=0.1.0" }
+clerkoranav-agent-model-catalog = { path = "crates/clerkoranav-agent-model-catalog", version = "=0.1.0" }
+clerkoranav-agent-runtime = { path = "crates/clerkoranav-agent-runtime", version = "=0.1.0" }
+clerkoranav-agent-provider-transport = { path = "crates/clerkoranav-agent-provider-transport", version = "=0.1.0" }
+clerkoranav-agent-controller = { path = "crates/clerkoranav-agent-controller", version = "=0.1.0" }
+clerkoranav-blocker = { path = "crates/clerkoranav-blocker", version = "=0.1.0", default-features = false }
+clerkoranav-blocker-service = { path = "crates/clerkoranav-blocker-service", version = "=0.1.0", default-features = false }
+clerkoranav-blocker-update = { path = "crates/clerkoranav-blocker-update", version = "=0.1.0", default-features = false }
+clerkoranav-account = { path = "crates/clerkoranav-account", version = "=0.1.0" }
+clerkoranav-core = { path = "crates/clerkoranav-core", version = "=0.1.0" }
+clerkoranav-credentials = { path = "crates/clerkoranav-credentials", version = "=0.1.0" }
+clerkoranav-ipc = { path = "crates/clerkoranav-ipc", version = "=0.1.0" }
+clerkoranav-engine = { path = "crates/clerkoranav-engine", version = "=0.1.0" }
+clerkoranav-notes = { path = "crates/clerkoranav-notes", version = "=0.1.0" }
+clerkoranav-import = { path = "crates/clerkoranav-import", version = "=0.1.0" }
+clerkoranav-private-fs = { path = "crates/clerkoranav-private-fs", version = "=0.1.0" }
+clerkoranav-store = { path = "crates/clerkoranav-store", version = "=0.1.0" }
+clerkoranav-voice = { path = "crates/clerkoranav-voice", version = "=0.1.0" }
+clerkoranav-update-transport = { path = "crates/clerkoranav-update-transport", version = "=0.1.0", default-features = false }
+clerkoranav-app = { path = "crates/clerkoranav-app", version = "=0.1.0" }
+clerkoranav-work-composition = { path = "crates/clerkoranav-work-composition", version = "=0.1.0" }
+clerkoranav-page-assist = { path = "crates/clerkoranav-page-assist", version = "=0.1.0" }
 
 tauri = { version = "=2.11.3", features = ["macos-private-api"] }
 tauri-build = "2"

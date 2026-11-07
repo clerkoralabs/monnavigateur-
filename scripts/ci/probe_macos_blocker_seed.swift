@@ -7,8 +7,8 @@ private let maximumArtifactBytes: Int64 = 32 * 1024 * 1024
 private let nativeDeadlineSeconds: TimeInterval = 170
 private let productionColdCompileBudgetSeconds: TimeInterval = 15
 private let duplicateCallbackDrainSeconds: TimeInterval = 0.25
-private let identifierPrefix = "app.zephium.rules.v1."
-private let artifactDigestDomain = Data("zephium-webkit-content-rules".utf8)
+private let identifierPrefix = "app.clerkoranav.rules.v1."
+private let artifactDigestDomain = Data("clerkoranav-webkit-content-rules".utf8)
 private let artifactFormatVersion: UInt32 = 4
 private let expectedReleaseArtifactDigest =
     "93f6d4c6233b2e72fcf71cb554ed625fdaf25ac48e464f28c7b69a76f36b6ed5"
@@ -100,7 +100,7 @@ private func readExactRegularArtifact(at path: String) throws -> Data {
 
 private func isolatedCacheDirectory() throws -> URL {
     let parent = FileManager.default.temporaryDirectory.path
-    var template = Array("\(parent)/zephium-wk-rule-probe.XXXXXX".utf8CString)
+    var template = Array("\(parent)/clerkoranav-wk-rule-probe.XXXXXX".utf8CString)
     let path = template.withUnsafeMutableBufferPointer { buffer -> String? in
         guard let baseAddress = buffer.baseAddress, mkdtemp(baseAddress) != nil else {
             return nil

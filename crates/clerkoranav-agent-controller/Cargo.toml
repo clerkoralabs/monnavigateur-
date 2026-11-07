@@ -1,0 +1,31 @@
+[package]
+name = "clerkoranav-agent-controller"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+build = false
+
+[features]
+default = []
+provider-transport = [
+    "dep:clerkoranav-agent-provider-transport",
+    "dep:clerkoranav-decision",
+    "clerkoranav-agent-provider-transport/provider-transport",
+]
+probe-harness = [
+    "provider-transport",
+    "clerkoranav-agent-provider-transport/probe-harness",
+]
+
+[dependencies]
+thiserror.workspace = true
+tokio = { workspace = true, features = ["time"] }
+clerkoranav-agentic.workspace = true
+clerkoranav-decision = { workspace = true, optional = true }
+clerkoranav-agent-model-catalog.workspace = true
+clerkoranav-agent-provider-transport = { workspace = true, optional = true }
+clerkoranav-agent-runtime.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
