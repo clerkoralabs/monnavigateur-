@@ -2086,7 +2086,7 @@ export type PageAssistBringKindV1 = "task" | "note" | "tab" | "repository" | "fo
 export type PageAssistBringV1 = {
 	kind: PageAssistBringKindV1,
 	/**
-	 *  Such as "Set up status.clerkoranav.app", "clerkoranav/Clerkoranav" or
+	 *  Such as "Set up status.clerkoranav.app", "clerkoralabs/monnavigateur-" or
 	 *  "~/Dev/clerkoranav-infra".
 	 */
 	label: string,

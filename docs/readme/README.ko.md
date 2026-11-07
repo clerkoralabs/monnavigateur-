@@ -5,7 +5,7 @@
   <p><strong>빠르고 기능이 충실한 브라우저이자 작업 환경,<br />당신과 에이전트를 위해 새롭게 다시 구상했습니다.</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="최신 릴리스" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="최신 릴리스" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="라이선스: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="지원 플랫폼: macOS 및 Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">웹사이트</a> ·
     <a href="https://clerkoranav.app/docs">문서</a> ·
     <a href="https://youtu.be/QbSarcWspvw">런칭 필름</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">다운로드</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">다운로드</a>
   </p>
 </div>
 
@@ -135,12 +135,12 @@ Chrome 웹 스토어에서 곧바로 확장 프로그램을 설치할 수 있습
 
 | 플랫폼 | 아키텍처 | 설치 파일 | 요구 사항 |
 | -------- | ------------ | --------- | -------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 이상 |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 또는 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 이상 |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 또는 11 |
 
 Windows 빌드는 아직 코드 서명이 되어 있지 않아 SmartScreen에서 "Windows의 PC 보호"라는 메시지가 표시될 수 있습니다. **추가 정보**를 선택한 다음 **실행**을 누르세요. 서명은 준비 중입니다.
 
-Clerkoranav은 업데이트를 백그라운드에서 내려받고, **Relaunch to update**를 선택하면 설치합니다. 모든 릴리스는 [릴리스 페이지](https://github.com/clerkoranav/Clerkoranav/releases)에서 볼 수 있습니다.
+Clerkoranav은 업데이트를 백그라운드에서 내려받고, **Relaunch to update**를 선택하면 설치합니다. 모든 릴리스는 [릴리스 페이지](https://github.com/clerkoralabs/monnavigateur-/releases)에서 볼 수 있습니다.
 
 ## 앞으로의 계획
 
@@ -159,7 +159,7 @@ Clerkoranav은 업데이트를 백그라운드에서 내려받고, **Relaunch to
 - 사용 중인 플랫폼에 맞는 [Tauri 사전 요구 사항](https://v2.tauri.app/start/prerequisites/): macOS에서는 Xcode Command Line Tools, Windows에서는 Microsoft C++ Build Tools와 WebView2.
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev

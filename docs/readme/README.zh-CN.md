@@ -5,7 +5,7 @@
   <p><strong>快速、功能完备的浏览器与工作环境，<br />为你和你的智能体重新构想。</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="最新版本" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="最新版本" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="许可证：MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="支持平台：macOS 和 Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">官网</a> ·
     <a href="https://clerkoranav.app/docs">文档</a> ·
     <a href="https://youtu.be/QbSarcWspvw">发布影片</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">下载</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">下载</a>
   </p>
 </div>
 
@@ -135,12 +135,12 @@ Work 内置 25 项技能，包括旅行规划、调研、对比与选择、规�
 
 | 平台 | 架构 | 安装包 | 系统要求 |
 | -------- | ------------ | --------- | -------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 或更高版本 |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 或 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 或更高版本 |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 或 11 |
 
 Windows 版本尚未进行代码签名，因此 SmartScreen 可能会显示“Windows 已保护你的电脑”。请选择 **更多信息**，然后点击 **仍要运行**。签名工作正在进行中。
 
-Clerkoranav 会在后台下载更新，并在你选择 **Relaunch to update** 时安装。所有版本都在[发布页面](https://github.com/clerkoranav/Clerkoranav/releases)。
+Clerkoranav 会在后台下载更新，并在你选择 **Relaunch to update** 时安装。所有版本都在[发布页面](https://github.com/clerkoralabs/monnavigateur-/releases)。
 
 ## 接下来
 
@@ -159,7 +159,7 @@ Clerkoranav 会在后台下载更新，并在你选择 **Relaunch to update** �
 - 适用于你所在平台的 [Tauri 前置条件](https://v2.tauri.app/start/prerequisites/)：macOS 上是 Xcode Command Line Tools，Windows 上是 Microsoft C++ Build Tools 和 WebView2。
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev

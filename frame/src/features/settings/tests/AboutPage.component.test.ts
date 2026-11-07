@@ -156,7 +156,7 @@ test("the links open Clerkoranav's own pages in a tab", async () => {
   for (const [name, url] of [
     ["Website", "https://clerkoranav.app"],
     [IS_MAC ? "Docs" : "Help", "https://clerkoranav.app/docs"],
-    ["GitHub", "https://github.com/clerkoranav/Clerkoranav"],
+    ["GitHub", "https://github.com/clerkoralabs/monnavigateur-"],
     ["Discord", "https://discord.gg/tyveTUyEp7"],
     ["YouTube", "https://www.youtube.com/@crynta"],
   ] as const) {

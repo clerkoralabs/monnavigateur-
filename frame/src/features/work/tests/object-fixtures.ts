@@ -1628,7 +1628,7 @@ export const looks: Record<string, { object: ObjectView; width: number }[]> = {
         labels: ["area: work", "enhancement"],
         summary:
           "Asks for an agent that learns which REST request powers an action and reuses it instead of driving the page.",
-        url: "https://github.com/clerkoranav/Clerkoranav/issues/103",
+        url: "https://github.com/clerkoralabs/monnavigateur-/issues/103",
       },
       width: 560,
     },
@@ -1646,7 +1646,7 @@ export const looks: Record<string, { object: ObjectView; width: number }[]> = {
         ],
         facts: [{ label: "Changed files", value: "14" }],
         labels: [],
-        url: "https://github.com/clerkoranav/Clerkoranav/pull/48",
+        url: "https://github.com/clerkoralabs/monnavigateur-/pull/48",
       },
       width: 480,
     },

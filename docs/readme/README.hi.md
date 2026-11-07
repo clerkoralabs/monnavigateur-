@@ -5,7 +5,7 @@
   <p><strong>एक तेज़, सारी सुविधाओं वाला ब्राउज़र और कामकाजी माहौल,<br />आपके और आपके एजेंटों के लिए नए सिरे से सोचा गया।</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="नवीनतम रिलीज़" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="नवीनतम रिलीज़" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="लाइसेंस: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="प्लैटफ़ॉर्म: macOS और Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">वेबसाइट</a> ·
     <a href="https://clerkoranav.app/docs">डॉक्स</a> ·
     <a href="https://youtu.be/QbSarcWspvw">लॉन्च फ़िल्म</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">डाउनलोड</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">डाउनलोड</a>
   </p>
 </div>
 
@@ -135,12 +135,12 @@ Work में 25 स्किल मिलती हैं, जिनमें 
 
 | प्लैटफ़ॉर्म | आर्किटेक्चर | इंस्टॉलर | ज़रूरत |
 | -------- | ------------ | --------- | -------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 या उसके बाद का |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 या 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 या उसके बाद का |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 या 11 |
 
 Windows बिल्ड पर अभी कोड-साइनिंग नहीं हुई है, इसलिए SmartScreen "Windows protected your PC" दिखा सकता है। **More info** चुनें, फिर **Run anyway**। साइनिंग का काम जारी है।
 
-Clerkoranav अपडेट बैकग्राउंड में डाउनलोड करता है और जब आप **Relaunch to update** चुनते हैं तब उन्हें इंस्टॉल करता है। सभी रिलीज़ [रिलीज़ पेज](https://github.com/clerkoranav/Clerkoranav/releases) पर हैं।
+Clerkoranav अपडेट बैकग्राउंड में डाउनलोड करता है और जब आप **Relaunch to update** चुनते हैं तब उन्हें इंस्टॉल करता है। सभी रिलीज़ [रिलीज़ पेज](https://github.com/clerkoralabs/monnavigateur-/releases) पर हैं।
 
 ## आगे क्या
 
@@ -159,7 +159,7 @@ Clerkoranav अपडेट बैकग्राउंड में डाउ�
 - आपके प्लैटफ़ॉर्म के लिए [Tauri की पूर्व-आवश्यकताएँ](https://v2.tauri.app/start/prerequisites/): macOS पर Xcode Command Line Tools, या Windows पर Microsoft C++ Build Tools और WebView2।
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev

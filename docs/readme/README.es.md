@@ -5,7 +5,7 @@
   <p><strong>Un navegador y un entorno de trabajo rápidos y completos,<br />reimaginados para ti y tus agentes.</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="Última versión" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="Última versión" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="Licencia: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="Plataformas: macOS y Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">Sitio web</a> ·
     <a href="https://clerkoranav.app/docs">Documentación</a> ·
     <a href="https://youtu.be/QbSarcWspvw">Película de lanzamiento</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">Descargar</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">Descargar</a>
   </p>
 </div>
 
@@ -186,8 +186,8 @@ Brave y Edge.
 
 | Plataforma | Arquitectura | Instalador | Requisitos |
 | ---------- | ------------ | ---------- | ---------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 o posterior |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 u 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 o posterior |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 u 11 |
 
 Las versiones de Windows aún no están firmadas con código, así que SmartScreen
 puede mostrar "Windows protegió su PC". Elige **Más información** y después
@@ -195,7 +195,7 @@ puede mostrar "Windows protegió su PC". Elige **Más información** y después
 
 Clerkoranav descarga las actualizaciones en segundo plano y las instala cuando
 eliges **Relaunch to update**. Todas las versiones están en la
-[página de releases](https://github.com/clerkoranav/Clerkoranav/releases).
+[página de releases](https://github.com/clerkoralabs/monnavigateur-/releases).
 
 ## Qué viene
 
@@ -218,7 +218,7 @@ Requisitos previos:
   Tools y WebView2 en Windows.
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev

@@ -612,7 +612,7 @@ mod highlight_tests {
     #[test]
     fn release_notes_become_a_short_plain_list() {
         let notes = "## What's Changed\n\
-* feat(browse): ask before a page opens another app by @crynta in https://github.com/clerkoranav/Clerkoranav/pull/60\n\
+* feat(browse): ask before a page opens another app by @crynta in https://github.com/clerkoralabs/monnavigateur-/pull/60\n\
 - **Page dialogs** now show as a sheet ([#61](https://github.com/x/y/pull/61)).\n\
 - Fix `confirm()` returning false\n\
 - one\n- two\n- three\n\

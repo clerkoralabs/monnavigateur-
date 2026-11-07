@@ -20,7 +20,7 @@ pub(crate) fn url(id: &str) -> Option<&'static str> {
     match id {
         DOCS => Some("https://clerkoranav.app/docs"),
         RELEASES => Some("https://clerkoranav.app/changelog"),
-        ISSUES => Some("https://github.com/clerkoranav/Clerkoranav/issues"),
+        ISSUES => Some("https://github.com/clerkoralabs/monnavigateur-/issues"),
         _ => None,
     }
 }

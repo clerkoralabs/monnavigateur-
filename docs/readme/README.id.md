@@ -5,7 +5,7 @@
   <p><strong>Browser dan lingkungan kerja yang cepat dan lengkap fiturnya,<br />dirancang ulang untuk Anda dan agen Anda.</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="Rilis terbaru" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="Rilis terbaru" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="Lisensi: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="Platform: macOS dan Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">Situs web</a> ·
     <a href="https://clerkoranav.app/docs">Dokumentasi</a> ·
     <a href="https://youtu.be/QbSarcWspvw">Film peluncuran</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">Unduh</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">Unduh</a>
   </p>
 </div>
 
@@ -187,8 +187,8 @@ Edge.
 
 | Platform | Arsitektur | Installer | Persyaratan |
 | -------- | ---------- | --------- | ----------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 atau lebih baru |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 atau 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 atau lebih baru |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 atau 11 |
 
 Build Windows belum ditandatangani kode, sehingga SmartScreen mungkin menampilkan
 "Windows protected your PC". Pilih **More info**, lalu **Run anyway**.
@@ -196,7 +196,7 @@ Penandatanganan sedang disiapkan.
 
 Clerkoranav mengunduh pembaruan di latar belakang dan memasangnya saat Anda memilih
 **Relaunch to update**. Semua rilis tersedia di
-[halaman rilis](https://github.com/clerkoranav/Clerkoranav/releases).
+[halaman rilis](https://github.com/clerkoralabs/monnavigateur-/releases).
 
 ## Rencana berikutnya
 
@@ -219,7 +219,7 @@ Prasyarat:
   WebView2 di Windows.
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev

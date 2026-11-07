@@ -339,7 +339,7 @@ pub enum PageAssistBringKindV1 {
 #[serde(deny_unknown_fields)]
 pub struct PageAssistBringV1 {
     pub kind: PageAssistBringKindV1,
-    /// Such as "Set up status.clerkoranav.app", "clerkoranav/Clerkoranav" or
+    /// Such as "Set up status.clerkoranav.app", "clerkoralabs/monnavigateur-" or
     /// "~/Dev/clerkoranav-infra".
     pub label: String,
     /// The quiet word on the right, such as "This week", "Open tab",

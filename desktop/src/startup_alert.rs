@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicU8, Ordering};
 use clerkoranav_core::webview2::AdmissionError;
 
 const TITLE: &str = "Clerkoranav couldn't start";
-const ISSUES_URL: &str = "https://github.com/clerkoranav/Clerkoranav/issues";
+const ISSUES_URL: &str = "https://github.com/clerkoralabs/monnavigateur-/issues";
 const WEBVIEW2_URL: &str = "https://developer.microsoft.com/microsoft-edge/webview2/";
 const SHOW_LOG: &str = "Show log folder";
 const CLOSE: &str = "Close";

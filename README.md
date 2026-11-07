@@ -5,7 +5,7 @@
   <p><strong>A fast, fully featured browser and work environment,<br />reimagined for you and your agents.</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="Latest release" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="Latest release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="License: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="Platforms: macOS and Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">Website</a> ·
     <a href="https://clerkoranav.app/docs">Docs</a> ·
     <a href="https://youtu.be/QbSarcWspvw">Launch film</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">Download</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">Download</a>
   </p>
 </div>
 
@@ -194,8 +194,8 @@ Edge.
 
 | Platform | Architecture | Installer | Requires |
 | -------- | ------------ | --------- | -------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 or later |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 or 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 or later |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 or 11 |
 
 Windows builds are not code-signed yet, so SmartScreen may show "Windows
 protected your PC". Choose **More info**, then **Run anyway**. Signing is on
@@ -203,7 +203,7 @@ the way.
 
 Clerkoranav downloads updates in the background and installs them when you choose
 **Relaunch to update**. All releases are on the
-[releases page](https://github.com/clerkoranav/Clerkoranav/releases).
+[releases page](https://github.com/clerkoralabs/monnavigateur-/releases).
 
 ## What's next
 
@@ -225,7 +225,7 @@ Prerequisites:
   and WebView2 on Windows.
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev

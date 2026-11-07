@@ -8,7 +8,7 @@ Only the latest release receives security fixes.
 
 | Version | Supported |
 | --- | --- |
-| Latest 1.0.0 beta release | Yes |
+| Latest release | Yes |
 | Anything older | No |
 
 ## Reporting a vulnerability
@@ -17,7 +17,7 @@ Only the latest release receives security fixes.
 
 Report privately in either way:
 
-- Use GitHub's [private vulnerability reporting](https://github.com/clerkoranav/Clerkoranav/security/advisories/new).
+- Use GitHub's [private vulnerability reporting](https://github.com/clerkoralabs/monnavigateur-/security/advisories/new).
 - Email **security@clerkoranav.app**.
 
 Include:

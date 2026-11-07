@@ -5,7 +5,7 @@
   <p><strong>高速で機能の揃ったブラウザと仕事の環境を、<br />あなたとエージェントのために一から考え直しました。</strong></p>
 
   <p>
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases"><img src="https://img.shields.io/github/v/release/clerkoranav/Clerkoranav?include_prereleases&label=release&color=blue" alt="最新リリース" /></a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="最新リリース" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="ライセンス: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="対応プラットフォーム: macOS と Windows" />
     <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
@@ -17,7 +17,7 @@
     <a href="https://clerkoranav.app">ウェブサイト</a> ·
     <a href="https://clerkoranav.app/docs">ドキュメント</a> ·
     <a href="https://youtu.be/QbSarcWspvw">ローンチフィルム</a> ·
-    <a href="https://github.com/clerkoranav/Clerkoranav/releases/latest">ダウンロード</a>
+    <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">ダウンロード</a>
   </p>
 </div>
 
@@ -135,12 +135,12 @@ Chrome ウェブストアから、そのまま拡張機能をインストール�
 
 | プラットフォーム | アーキテクチャ | インストーラー | 動作環境 |
 | -------- | ------------ | --------- | -------- |
-| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 以降 |
-| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoranav/Clerkoranav/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 または 11 |
+| macOS | Apple Silicon | [`Clerkoranav-macOS-arm64.dmg`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-macOS-arm64.dmg) | macOS Sonoma 14 以降 |
+| Windows | x64 | [`Clerkoranav-Windows-x64-setup.exe`](https://github.com/clerkoralabs/monnavigateur-/releases/latest/download/Clerkoranav-Windows-x64-setup.exe) | Windows 10 または 11 |
 
 Windows 版にはまだコード署名がないため、SmartScreen に「Windows によって PC が保護されました」と表示されることがあります。その場合は **詳細情報** を選び、**実行** をクリックしてください。署名は準備中です。
 
-Clerkoranav はアップデートをバックグラウンドでダウンロードし、**Relaunch to update** を選ぶとインストールします。すべてのリリースは[リリースページ](https://github.com/clerkoranav/Clerkoranav/releases)にあります。
+Clerkoranav はアップデートをバックグラウンドでダウンロードし、**Relaunch to update** を選ぶとインストールします。すべてのリリースは[リリースページ](https://github.com/clerkoralabs/monnavigateur-/releases)にあります。
 
 ## 今後の予定
 
@@ -159,7 +159,7 @@ Clerkoranav はアップデートをバックグラウンドでダウンロー�
 - お使いのプラットフォーム向けの [Tauri の前提条件](https://v2.tauri.app/start/prerequisites/)。macOS では Xcode Command Line Tools、Windows では Microsoft C++ Build Tools と WebView2 です。
 
 ```sh
-git clone https://github.com/clerkoranav/Clerkoranav.git
+git clone https://github.com/clerkoralabs/monnavigateur-.git
 cd Clerkoranav
 pnpm install --frozen-lockfile
 pnpm dev
