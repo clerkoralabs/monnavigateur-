@@ -679,6 +679,547 @@ dependencies = [
 ]
 
 [[package]]
+name = "clerkoranav-account"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-credentials",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+ "zeroize",
+]
+
+[[package]]
+name = "clerkoranav-agent-controller"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agent-model-catalog",
+ "clerkoranav-agent-provider-transport",
+ "clerkoranav-agent-runtime",
+ "clerkoranav-agentic",
+ "clerkoranav-decision",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "clerkoranav-agent-model-catalog"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agentic",
+]
+
+[[package]]
+name = "clerkoranav-agent-provider-transport"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agentic",
+]
+
+[[package]]
+name = "clerkoranav-agent-runtime"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agentic",
+ "crossbeam-queue",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "clerkoranav-agentic"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "clerkoranav-core",
+ "clerkoranav-credentials",
+ "clerkoranav-decision",
+ "crc32fast",
+ "dirs",
+ "dom_query 0.28.0",
+ "futures-util",
+ "httpdate",
+ "proptest",
+ "psl",
+ "reqwest",
+ "rig-core",
+ "security-framework",
+ "security-framework-sys",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.18",
+ "tokio",
+ "ulid",
+ "url",
+ "zeroize",
+]
+
+[[package]]
+name = "clerkoranav-app"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "clerkoranav-agent-controller",
+ "clerkoranav-agent-model-catalog",
+ "clerkoranav-agent-provider-transport",
+ "clerkoranav-agent-runtime",
+ "clerkoranav-agentic",
+ "clerkoranav-core",
+ "clerkoranav-ipc",
+ "clerkoranav-mcp",
+ "clerkoranav-private-fs",
+ "clerkoranav-store",
+ "flate2",
+ "globset",
+ "grep-matcher",
+ "grep-regex",
+ "grep-searcher",
+ "ignore",
+ "libc",
+ "lopdf",
+ "objc2",
+ "objc2-foundation",
+ "psl",
+ "regex",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2 0.10.9",
+ "similar",
+ "socket2",
+ "tempfile",
+ "tokio",
+ "url",
+ "windows",
+ "windows-core 0.61.2",
+]
+
+[[package]]
+name = "clerkoranav-blocker"
+version = "0.1.0"
+dependencies = [
+ "adblock",
+ "clerkoranav-core",
+ "flate2",
+ "idna",
+ "proptest",
+ "regex",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.18",
+ "url",
+ "windows",
+]
+
+[[package]]
+name = "clerkoranav-blocker-service"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-blocker",
+ "clerkoranav-blocker-update",
+ "clerkoranav-core",
+ "flate2",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "clerkoranav-blocker-update"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "aws-lc-rs",
+ "clerkoranav-blocker",
+ "clerkoranav-core",
+ "clerkoranav-update-transport",
+ "jiff",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "tough",
+ "url",
+ "windows",
+]
+
+[[package]]
+name = "clerkoranav-core"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "specta",
+ "tempfile",
+ "ulid",
+ "url",
+ "winreg",
+ "zeroize",
+]
+
+[[package]]
+name = "clerkoranav-credentials"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "security-framework",
+ "security-framework-sys",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
+name = "clerkoranav-decision"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "clerkoranav-desktop"
+version = "1.0.5"
+dependencies = [
+ "async-io",
+ "base64 0.22.1",
+ "block2",
+ "clerkoranav-account",
+ "clerkoranav-agent-controller",
+ "clerkoranav-agent-model-catalog",
+ "clerkoranav-agent-provider-transport",
+ "clerkoranav-agent-runtime",
+ "clerkoranav-agentic",
+ "clerkoranav-app",
+ "clerkoranav-blocker",
+ "clerkoranav-blocker-service",
+ "clerkoranav-core",
+ "clerkoranav-engine",
+ "clerkoranav-import",
+ "clerkoranav-ipc",
+ "clerkoranav-notes",
+ "clerkoranav-store",
+ "clerkoranav-voice",
+ "clerkoranav-webext",
+ "clerkoranav-webext-macos",
+ "clerkoranav-work-composition",
+ "dispatch2",
+ "futures-lite",
+ "getrandom 0.3.4",
+ "gtk",
+ "image",
+ "json-patch",
+ "libc",
+ "minisign-verify 0.3.0",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-quartz-core",
+ "objc2-service-management",
+ "objc2-user-notifications",
+ "objc2-web-kit",
+ "raw-window-handle",
+ "reqwest",
+ "rfd",
+ "serde",
+ "serde_json",
+ "specta",
+ "specta-typescript",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "tauri-specta",
+ "tauri-utils",
+ "tempfile",
+ "tokio",
+ "webkit2gtk",
+ "webview2-com",
+ "window-vibrancy 0.8.0",
+ "windows",
+ "x11rb",
+ "xkeysym",
+ "zbus",
+]
+
+[[package]]
+name = "clerkoranav-engine"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "block2",
+ "clerkoranav-agentic",
+ "clerkoranav-blocker",
+ "clerkoranav-core",
+ "clerkoranav-webext",
+ "clerkoranav-webext-macos",
+ "dirs",
+ "dispatch2",
+ "flate2",
+ "gtk",
+ "image",
+ "libc",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-authentication-services",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-location",
+ "objc2-foundation",
+ "objc2-quartz-core",
+ "objc2-security",
+ "objc2-web-kit",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "url",
+ "webkit2gtk",
+ "webview2-com",
+ "windows",
+ "windows-core 0.61.2",
+ "windows-numerics 0.100.0",
+ "windows-sys 0.61.2",
+ "wry",
+ "zeroize",
+]
+
+[[package]]
+name = "clerkoranav-import"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-core",
+ "plist",
+ "rusqlite",
+ "serde_json",
+ "tempfile",
+ "url",
+]
+
+[[package]]
+name = "clerkoranav-ipc"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-core",
+ "serde",
+ "serde_json",
+ "specta",
+ "specta-serde",
+ "specta-typescript",
+]
+
+[[package]]
+name = "clerkoranav-mcp"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "clerkoranav-credentials",
+ "libc",
+ "reqwest",
+ "rmcp",
+ "security-framework",
+ "security-framework-sys",
+ "serde_json",
+ "sha2 0.10.9",
+ "tokio",
+ "ulid",
+ "url",
+ "windows",
+ "zeroize",
+]
+
+[[package]]
+name = "clerkoranav-notes"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-core",
+ "notify",
+ "proptest",
+ "pulldown-cmark",
+ "rusqlite",
+ "rustix",
+ "sha2 0.10.9",
+ "tempfile",
+ "tracing",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "clerkoranav-page-assist"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-ipc",
+ "cssparser 0.37.0",
+ "proptest",
+]
+
+[[package]]
+name = "clerkoranav-private-fs"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "rustix",
+ "tempfile",
+ "thiserror 2.0.18",
+ "unicode-normalization",
+ "windows",
+]
+
+[[package]]
+name = "clerkoranav-store"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agentic",
+ "clerkoranav-core",
+ "clerkoranav-private-fs",
+ "image",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "ulid",
+ "url",
+ "windows",
+]
+
+[[package]]
+name = "clerkoranav-terra-macos-probe"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agent-controller",
+ "clerkoranav-agent-model-catalog",
+ "clerkoranav-agent-provider-transport",
+ "clerkoranav-agent-runtime",
+ "clerkoranav-agentic",
+ "clerkoranav-app",
+ "clerkoranav-blocker",
+ "clerkoranav-blocker-service",
+ "clerkoranav-core",
+ "clerkoranav-decision",
+ "clerkoranav-engine",
+ "clerkoranav-ipc",
+ "clerkoranav-private-fs",
+ "clerkoranav-store",
+ "clerkoranav-work-composition",
+ "image",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "clerkoranav-update-transport"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "futures-util",
+ "reqwest",
+ "thiserror 2.0.18",
+ "time",
+ "tough",
+ "url",
+]
+
+[[package]]
+name = "clerkoranav-voice"
+version = "0.1.0"
+dependencies = [
+ "block2",
+ "embed_plist",
+ "objc2",
+ "objc2-avf-audio",
+ "objc2-foundation",
+ "objc2-speech",
+ "windows",
+]
+
+[[package]]
+name = "clerkoranav-webext"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.18",
+ "url",
+ "zip",
+]
+
+[[package]]
+name = "clerkoranav-webext-macos"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "block2",
+ "clerkoranav-webext",
+ "dispatch2",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-web-kit",
+ "serde_json",
+]
+
+[[package]]
+name = "clerkoranav-webext-windows"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "clerkoranav-webext",
+ "raw-window-handle",
+ "serde_json",
+ "sha2 0.10.9",
+ "webview2-com",
+ "windows",
+ "wry",
+]
+
+[[package]]
+name = "clerkoranav-work-composition"
+version = "0.1.0"
+dependencies = [
+ "clerkoranav-agent-controller",
+ "clerkoranav-agent-provider-transport",
+ "clerkoranav-agent-runtime",
+ "clerkoranav-agentic",
+ "clerkoranav-app",
+ "clerkoranav-core",
+ "clerkoranav-engine",
+ "clerkoranav-ipc",
+ "clerkoranav-page-assist",
+ "clerkoranav-store",
+ "serde_json",
+ "sha2 0.10.9",
+ "tokio",
+]
+
+[[package]]
 name = "cmake"
 version = "0.1.58"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6745,7 +7286,7 @@ dependencies = [
  "windows-core 0.61.2",
  "windows-future",
  "windows-link 0.1.3",
- "windows-numerics",
+ "windows-numerics 0.2.0",
 ]
 
 [[package]]
@@ -6781,6 +7322,17 @@ dependencies = [
  "windows-link 0.2.1",
  "windows-result 0.4.1",
  "windows-strings 0.5.1",
+]
+
+[[package]]
+name = "windows-core"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "803590c6856f51d15fa2e9fabe4f4703122c8737f72ef2741b4ac09d4c2192f5"
+dependencies = [
+ "windows-link 0.100.0",
+ "windows-result 0.100.0",
+ "windows-strings 0.100.0",
 ]
 
 [[package]]
@@ -6829,6 +7381,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
+name = "windows-link"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
+
+[[package]]
 name = "windows-numerics"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6836,6 +7394,15 @@ checksum = "9150af68066c4c5c07ddc0ce30421554771e528bde427614c61038bc2c92c2b1"
 dependencies = [
  "windows-core 0.61.2",
  "windows-link 0.1.3",
+]
+
+[[package]]
+name = "windows-numerics"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d9c5500bf6a9098f27922953422ae7324cdd330c868e945801593455a6832701"
+dependencies = [
+ "windows-core 0.100.0",
 ]
 
 [[package]]
@@ -6868,6 +7435,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "windows-result"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "44873a1ef61c85d5e2991db91fe656cfcf0731097e00dff1ac860f1cb3b752a0"
+dependencies = [
+ "windows-link 0.100.0",
+]
+
+[[package]]
 name = "windows-strings"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6883,6 +7459,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
 dependencies = [
  "windows-link 0.2.1",
+]
+
+[[package]]
+name = "windows-strings"
+version = "0.100.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6a70b590c684f1d2854f74999896f7c0558f1bdde62f599088599e20ea1d2f60"
+dependencies = [
+ "windows-link 0.100.0",
 ]
 
 [[package]]
@@ -7283,6 +7868,8 @@ name = "xtask"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
+ "clerkoranav-blocker",
+ "clerkoranav-core",
  "flate2",
  "libc",
  "minisign",
@@ -7293,8 +7880,6 @@ dependencies = [
  "sha2 0.10.9",
  "tempfile",
  "toml 0.9.12+spec-1.1.0",
- "clerkoranav-blocker",
- "clerkoranav-core",
 ]
 
 [[package]]
@@ -7379,547 +7964,6 @@ dependencies = [
  "serde",
  "winnow 1.0.3",
  "zvariant",
-]
-
-[[package]]
-name = "clerkoranav-account"
-version = "0.1.0"
-dependencies = [
- "reqwest",
- "serde",
- "serde_json",
- "tokio",
- "url",
- "clerkoranav-credentials",
- "zeroize",
-]
-
-[[package]]
-name = "clerkoranav-agent-controller"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "clerkoranav-agent-model-catalog",
- "clerkoranav-agent-provider-transport",
- "clerkoranav-agent-runtime",
- "clerkoranav-agentic",
- "clerkoranav-decision",
-]
-
-[[package]]
-name = "clerkoranav-agent-model-catalog"
-version = "0.1.0"
-dependencies = [
- "clerkoranav-agentic",
-]
-
-[[package]]
-name = "clerkoranav-agent-provider-transport"
-version = "0.1.0"
-dependencies = [
- "clerkoranav-agentic",
-]
-
-[[package]]
-name = "clerkoranav-agent-runtime"
-version = "0.1.0"
-dependencies = [
- "crossbeam-queue",
- "thiserror 2.0.18",
- "tokio",
- "clerkoranav-agentic",
-]
-
-[[package]]
-name = "clerkoranav-agentic"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "crc32fast",
- "dirs",
- "dom_query 0.28.0",
- "futures-util",
- "httpdate",
- "proptest",
- "psl",
- "reqwest",
- "rig-core",
- "security-framework",
- "security-framework-sys",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.18",
- "tokio",
- "ulid",
- "url",
- "clerkoranav-core",
- "clerkoranav-credentials",
- "clerkoranav-decision",
- "zeroize",
-]
-
-[[package]]
-name = "clerkoranav-app"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "chrono",
- "flate2",
- "globset",
- "grep-matcher",
- "grep-regex",
- "grep-searcher",
- "ignore",
- "libc",
- "lopdf",
- "objc2",
- "objc2-foundation",
- "psl",
- "regex",
- "reqwest",
- "serde",
- "serde_json",
- "sha1",
- "sha2 0.10.9",
- "similar",
- "socket2",
- "tempfile",
- "tokio",
- "url",
- "windows",
- "windows-core 0.61.2",
- "clerkoranav-agent-controller",
- "clerkoranav-agent-model-catalog",
- "clerkoranav-agent-provider-transport",
- "clerkoranav-agent-runtime",
- "clerkoranav-agentic",
- "clerkoranav-core",
- "clerkoranav-ipc",
- "clerkoranav-mcp",
- "clerkoranav-private-fs",
- "clerkoranav-store",
-]
-
-[[package]]
-name = "clerkoranav-blocker"
-version = "0.1.0"
-dependencies = [
- "adblock",
- "flate2",
- "idna",
- "proptest",
- "regex",
- "rustix",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.18",
- "url",
- "windows",
- "clerkoranav-core",
-]
-
-[[package]]
-name = "clerkoranav-blocker-service"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.18",
- "clerkoranav-blocker",
- "clerkoranav-blocker-update",
- "clerkoranav-core",
-]
-
-[[package]]
-name = "clerkoranav-blocker-update"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "aws-lc-rs",
- "jiff",
- "rustix",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tough",
- "url",
- "windows",
- "clerkoranav-blocker",
- "clerkoranav-core",
- "clerkoranav-update-transport",
-]
-
-[[package]]
-name = "clerkoranav-core"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "proptest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "specta",
- "tempfile",
- "ulid",
- "url",
- "winreg",
- "zeroize",
-]
-
-[[package]]
-name = "clerkoranav-credentials"
-version = "0.1.0"
-dependencies = [
- "dirs",
- "security-framework",
- "security-framework-sys",
- "windows-sys 0.61.2",
- "zeroize",
-]
-
-[[package]]
-name = "clerkoranav-decision"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "clerkoranav-desktop"
-version = "1.0.5"
-dependencies = [
- "async-io",
- "base64 0.22.1",
- "block2",
- "dispatch2",
- "futures-lite",
- "getrandom 0.3.4",
- "gtk",
- "image",
- "json-patch",
- "libc",
- "minisign-verify 0.3.0",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "objc2-quartz-core",
- "objc2-service-management",
- "objc2-user-notifications",
- "objc2-web-kit",
- "raw-window-handle",
- "reqwest",
- "rfd",
- "serde",
- "serde_json",
- "specta",
- "specta-typescript",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "tauri-specta",
- "tauri-utils",
- "tempfile",
- "tokio",
- "webkit2gtk",
- "webview2-com",
- "window-vibrancy 0.8.0",
- "windows",
- "x11rb",
- "xkeysym",
- "zbus",
- "clerkoranav-account",
- "clerkoranav-agent-controller",
- "clerkoranav-agent-model-catalog",
- "clerkoranav-agent-provider-transport",
- "clerkoranav-agent-runtime",
- "clerkoranav-agentic",
- "clerkoranav-app",
- "clerkoranav-blocker",
- "clerkoranav-blocker-service",
- "clerkoranav-core",
- "clerkoranav-engine",
- "clerkoranav-import",
- "clerkoranav-ipc",
- "clerkoranav-notes",
- "clerkoranav-store",
- "clerkoranav-voice",
- "clerkoranav-webext",
- "clerkoranav-webext-macos",
- "clerkoranav-work-composition",
-]
-
-[[package]]
-name = "clerkoranav-engine"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "block2",
- "dirs",
- "dispatch2",
- "flate2",
- "gtk",
- "image",
- "libc",
- "objc2",
- "objc2-app-kit",
- "objc2-authentication-services",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "objc2-core-location",
- "objc2-foundation",
- "objc2-quartz-core",
- "objc2-security",
- "objc2-web-kit",
- "raw-window-handle",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "url",
- "webkit2gtk",
- "webview2-com",
- "windows",
- "windows-core 0.61.2",
- "windows-numerics",
- "windows-sys 0.61.2",
- "wry",
- "clerkoranav-agentic",
- "clerkoranav-blocker",
- "clerkoranav-core",
- "clerkoranav-webext",
- "clerkoranav-webext-macos",
- "zeroize",
-]
-
-[[package]]
-name = "clerkoranav-import"
-version = "0.1.0"
-dependencies = [
- "plist",
- "rusqlite",
- "serde_json",
- "tempfile",
- "url",
- "clerkoranav-core",
-]
-
-[[package]]
-name = "clerkoranav-ipc"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "specta",
- "specta-serde",
- "specta-typescript",
- "clerkoranav-core",
-]
-
-[[package]]
-name = "clerkoranav-mcp"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "libc",
- "reqwest",
- "rmcp",
- "security-framework",
- "security-framework-sys",
- "serde_json",
- "sha2 0.10.9",
- "tokio",
- "ulid",
- "url",
- "windows",
- "clerkoranav-credentials",
- "zeroize",
-]
-
-[[package]]
-name = "clerkoranav-notes"
-version = "0.1.0"
-dependencies = [
- "notify",
- "proptest",
- "pulldown-cmark",
- "rusqlite",
- "rustix",
- "sha2 0.10.9",
- "tempfile",
- "tracing",
- "unicode-normalization",
- "clerkoranav-core",
-]
-
-[[package]]
-name = "clerkoranav-page-assist"
-version = "0.1.0"
-dependencies = [
- "cssparser 0.37.0",
- "proptest",
- "clerkoranav-ipc",
-]
-
-[[package]]
-name = "clerkoranav-private-fs"
-version = "0.1.0"
-dependencies = [
- "libc",
- "rustix",
- "tempfile",
- "thiserror 2.0.18",
- "unicode-normalization",
- "windows",
-]
-
-[[package]]
-name = "clerkoranav-store"
-version = "0.1.0"
-dependencies = [
- "image",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "ulid",
- "url",
- "windows",
- "clerkoranav-agentic",
- "clerkoranav-core",
- "clerkoranav-private-fs",
-]
-
-[[package]]
-name = "clerkoranav-terra-macos-probe"
-version = "0.1.0"
-dependencies = [
- "image",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "tokio",
- "clerkoranav-agent-controller",
- "clerkoranav-agent-model-catalog",
- "clerkoranav-agent-provider-transport",
- "clerkoranav-agent-runtime",
- "clerkoranav-agentic",
- "clerkoranav-app",
- "clerkoranav-blocker",
- "clerkoranav-blocker-service",
- "clerkoranav-core",
- "clerkoranav-decision",
- "clerkoranav-engine",
- "clerkoranav-ipc",
- "clerkoranav-private-fs",
- "clerkoranav-store",
- "clerkoranav-work-composition",
-]
-
-[[package]]
-name = "clerkoranav-update-transport"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "futures-util",
- "reqwest",
- "thiserror 2.0.18",
- "time",
- "tough",
- "url",
-]
-
-[[package]]
-name = "clerkoranav-voice"
-version = "0.1.0"
-dependencies = [
- "block2",
- "embed_plist",
- "objc2",
- "objc2-avf-audio",
- "objc2-foundation",
- "objc2-speech",
- "windows",
-]
-
-[[package]]
-name = "clerkoranav-webext"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "ring",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.18",
- "url",
- "zip",
-]
-
-[[package]]
-name = "clerkoranav-webext-macos"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "block2",
- "dispatch2",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "objc2-web-kit",
- "serde_json",
- "clerkoranav-webext",
-]
-
-[[package]]
-name = "clerkoranav-webext-windows"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "raw-window-handle",
- "serde_json",
- "sha2 0.10.9",
- "webview2-com",
- "windows",
- "wry",
- "clerkoranav-webext",
-]
-
-[[package]]
-name = "clerkoranav-work-composition"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "sha2 0.10.9",
- "tokio",
- "clerkoranav-agent-controller",
- "clerkoranav-agent-provider-transport",
- "clerkoranav-agent-runtime",
- "clerkoranav-agentic",
- "clerkoranav-app",
- "clerkoranav-core",
- "clerkoranav-engine",
- "clerkoranav-ipc",
- "clerkoranav-page-assist",
- "clerkoranav-store",
 ]
 
 [[package]]
