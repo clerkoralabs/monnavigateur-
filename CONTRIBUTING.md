@@ -197,7 +197,3 @@ Mixed-concern PRs · large architectural PRs without prior discussion · new dep
 ## Security issues
 
 Don't file them as public issues. See [SECURITY.md](SECURITY.md) or use [private vulnerability reporting](https://github.com/clerkoralabs/monnavigateur-/security/advisories/new).
-
-## License
-
-By contributing you agree your work is licensed under [MPL-2.0](LICENSE). No CLA required.
