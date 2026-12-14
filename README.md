@@ -8,10 +8,7 @@
     <a href="https://github.com/clerkoralabs/monnavigateur-/releases"><img src="https://img.shields.io/github/v/release/clerkoralabs/monnavigateur-?include_prereleases&label=release&color=blue" alt="Latest release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="License: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="Platforms: macOS and Windows" />
-    <a href="https://discord.gg/tyveTUyEp7"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord" /></a>
-    <a href="https://www.youtube.com/@crynta"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&logoColor=white" alt="YouTube" /></a>
-    <a href="https://x.com/CryntaDev"><img src="https://img.shields.io/badge/x.com-000000?logo=x&logoColor=white" alt="X: @CryntaDev" /></a>
-  </p>
+    <a href="
 
   <p>
     <a href="https://clerkoranav.app">Website</a> ·
