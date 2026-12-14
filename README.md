@@ -47,8 +47,7 @@
   And <strong>Work</strong>, a canvas where your agents do real work in plain sight.
 </p>
 
-<p align="center"><a href="https://youtu.be/QbSarcWspvw">▶&nbsp; Watch the launch film</a></p>
-
+<p align="center"><a 
 ---
 
 Clerkoranav is an open-source browser built in Rust on your operating system's own
