@@ -13,7 +13,7 @@
   <p>
     <a href="https://clerkoranav.app">Website</a> ·
     <a href="https://clerkoranav.app/docs">Docs</a> ·
-    <a href="https://youtu.be/QbSarcWspvw">Launch film</a> ·
+    <a href=" ·
     <a href="https://github.com/clerkoralabs/monnavigateur-/releases/latest">Download</a>
   </p>
 </div>
