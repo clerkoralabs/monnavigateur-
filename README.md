@@ -9,7 +9,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="License: MPL-2.0" /></a>
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey" alt="Platforms: macOS and Windows" />
     <a href="
-
+Fast open-source browser in Rust on native WebKit/WebView2, with a Work canvas where AI agents do real work in plain sight.
   <p>
     <a href="https://clerkoranav.app">Website</a> ·
     <a href="https://clerkoranav.app/docs">Docs</a> ·
